@@ -37,16 +37,30 @@ function alterEgo(color, n) {
   return g;
 }
 
-function finvista(color) {
-  const g = new THREE.Group(), nx = 9, nz = 5, bars = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), holoMat(color, { fill: .16, side: THREE.FrontSide }), nx * nz), o = new THREE.Object3D(); bars.frustumCulled = false;
-  const grid = new THREE.GridHelper(16, 10, color, color); grid.material.transparent = true; grid.material.opacity = .28; grid.material.blending = THREE.AdditiveBlending; grid.material.depthWrite = false;
-  const N = 60, pos = new Float32Array(N * 6), idx = []; for (let i = 0; i < N - 1; i++) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
-  const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); rg.setAttribute('normal', new THREE.BufferAttribute(new Float32Array(N * 6).fill(.57), 3)); rg.setIndex(idx);
-  const rib = new THREE.Mesh(rg, holoMat('#ff4a2e', { fill: .95 })); rib.frustumCulled = false;
-  g.add(bars, grid, rib);
-  const f = (x, z, t) => 3 + 2.6 * Math.sin(x * .7 + z * .9 + t * .5) + 1.9 * Math.sin(x * 1.7 - z * .6 - t * .33) + x * .35 + 1.6;
-  g.userData = { r: 8.6, cy: 5.6, tick: t => { let k = 0; for (let i = 0; i < nx; i++) for (let j = 0; j < nz; j++) { const h = Math.max(.5, f(i, j, t)); o.position.set((i - 4) * 1.75, h / 2, (j - 2) * 2); o.scale.set(.95, h, .95); o.updateMatrix(); bars.setMatrixAt(k++, o.matrix); } bars.instanceMatrix.needsUpdate = true;
-    for (let i = 0; i < N; i++) { const x = i / (N - 1) * 8, y = 10.2 + 1.5 * Math.sin(x * .9 + t * .5) + .8 * Math.sin(x * 2.3 - t * .4) + x * .22; pos.set([(x - 4) * 1.9, y, 0, (x - 4) * 1.9, y + .32, 0], i * 6); } rg.attributes.position.needsUpdate = true; } };
+// A family around one phone: news travels in from each person, and out as a call to the grandparent at the top
+function koodu(color) {
+  const g = new THREE.Group(), C = new THREE.Vector3(0, 7, 0), warm = '#ff4a2e', add = (m, p) => { m.position.copy(p); g.add(m); return m; };
+  // handset: a curved grip with an earpiece and a mouthpiece
+  const grip = new THREE.TorusGeometry(3.6, .46, 12, 36, 1.3); grip.rotateZ(Math.PI / 2 - .65); grip.scale(1, 1, 1.25); grip.translate(0, -2.75, 0);
+  const cup = sd => { const c = new THREE.CapsuleGeometry(.78, .55, 6, 20); c.rotateZ(sd * .12); c.translate(sd * 2.2, -.45, 0); return c; };
+  const phone = add(new THREE.Mesh(mergeGeometries([grip, cup(-1), cup(1)]), holoMat(warm, { fill: .6, side: THREE.FrontSide })), C);
+  const person = new THREE.LatheGeometry([[.001, -1.5], [1.35, -1.5], [1.32, -1], [1.1, -.45], [.7, -.1], [.3, .02], [.001, .04]].map(p => new THREE.Vector2(...p)), 28), head = new THREE.SphereGeometry(.74, 24, 16); head.translate(0, .92, 0);
+  const figure = mergeGeometries([person, head]);
+  const links = Array.from({ length: 5 }, (_, i) => {
+    const a = Math.PI / 2 + i / 5 * Math.PI * 2, elder = i === 0, d = new THREE.Vector3(Math.cos(a), Math.sin(a), elder ? 0 : i % 2 ? .22 : -.22);
+    const at = d.clone().multiplyScalar(6.5).add(C), from = d.clone().multiplyScalar(2.7).add(C), to = d.clone().multiplyScalar(4.7).add(C);
+    add(new THREE.Mesh(figure, holoMat(elder ? '#fff1dc' : color, { fill: .34, side: THREE.FrontSide })), at).scale.setScalar([1.15, .8, 1.05, 1.05, .8][i]);
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(from, to), 1, .05, 5), holoMat(color, { fill: .8 })));
+    const dots = [0, .5].map(o => { const m = new THREE.Mesh(new THREE.SphereGeometry(.17, 10, 8), holoMat(elder ? warm : '#fff1dc', { fill: 1.2 })); m.userData.o = o; g.add(m); return m; });
+    return { a: elder ? from : to, b: elder ? to : from, dots };
+  });
+  // voice rings
+  const rings = Array.from({ length: 3 }, (_, i) => { const m = add(new THREE.Mesh(new THREE.TorusGeometry(1, .014, 5, 90), holoMat(warm, { fill: .9 })), C); m.userData.o = i / 3; return m; });
+  g.userData = { r: 8.4, cy: 7.2, tick: t => {
+    phone.rotation.z = .62 + Math.sin(t * 9) * .035 * Math.max(0, Math.sin(t * 1.1));
+    for (const { a, b, dots } of links) for (const m of dots) m.position.lerpVectors(a, b, (m.userData.o + t * .32) % 1);
+    for (const m of rings) { const q = (m.userData.o + t * .2) % 1; m.scale.setScalar(2.7 + q * 5); m.material.uniforms.uK.value = Math.sin(q * Math.PI) * .8; }
+  } };
   return g;
 }
 
@@ -78,8 +92,8 @@ function doseDost(color) {
 }
 
 export function buildHolograms(scene, { mobile }) {
-  const H = {}; const make = { alterego: c => alterEgo(c, mobile ? 4200 : 8000), finvista, dosedoctor: doseDoctor, dosedost: doseDost };
-  const face = { alterego: -.72, finvista: .5, dosedoctor: -.62, dosedost: .7 };
+  const H = {}; const make = { koodu, alterego: c => alterEgo(c, mobile ? 4200 : 8000), dosedoctor: doseDoctor, dosedost: doseDost };
+  const face = { koodu: -.6, alterego: .68, dosedoctor: -.62, dosedost: .7 };
   for (const [k, f] of Object.entries(make)) { const s = SITES[k], g = f(s.hue); g.position.set(s.p[0], s.roof + 2.2, s.p[2]); g.rotation.y = face[k]; g.userData.base = face[k]; g.userData.spin = 0; scene.add(g); H[k] = g; }
   // the two halves of one system: a live link between the clinic and the companion app
   const a = SITES.dosedoctor, b = SITES.dosedost, A = new THREE.Vector3(a.p[0], a.roof + 9.6, a.p[2]), Bv = new THREE.Vector3(b.p[0], b.roof + 9.4, b.p[2]);

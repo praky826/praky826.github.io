@@ -9,8 +9,8 @@ const col = (h) => { const c = new THREE.Color(h); return [c.r, c.g, c.b]; };
 function rng(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
 export const SITES = {
-  alterego: { p: [25, 0, -194], roof: 20, hue: '#ffe3c4' },
-  finvista: { p: [-25, 0, -272], roof: 27, hue: '#dcff8f' },
+  koodu: { p: [25, 0, -194], roof: 20, hue: '#dcff8f' },
+  alterego: { p: [-25, 0, -272], roof: 27, hue: '#ffe3c4' },
   dosedoctor: { p: [24, 0, -352], roof: 13, hue: '#9df2e6' },
   dosedost: { p: [-24, 0, -388], roof: 13, hue: '#ff6f9f' },
   uplink: { p: [-25, 0, -452], roof: 44, hue: '#ff4a2e' },

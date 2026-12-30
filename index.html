@@ -14,8 +14,8 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23070d10'/><path d='M7 25V7h8a5 5 0 0 1 0 10H7M18 7h9M22.5 7v18' fill='none' stroke='%23ff5a3c' stroke-width='3'/></svg>">
 <link rel="preload" href="vendor/fonts/saira.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css?v=3">
-<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/"}}</script>
-<script type="module" src="js/main.js"></script>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.min.js","three/addons/":"./vendor/three/addons/","./js/city.js":"./js/city.js?v=4","./js/holograms.js":"./js/holograms.js?v=4","./js/shaders.js":"./js/shaders.js?v=4","./js/signs.js":"./js/signs.js?v=4"}}</script>
+<script type="module" src="js/main.js?v=4"></script>
 </head>
 <body>
 <a class="skip" href="#ident">Skip to content</a>
@@ -42,7 +42,7 @@
     <section class="stop hero" id="arrival">
       <h1>Prakyath Tejsundar</h1>
       <p class="lede">Computer Science student at VIT Vellore building intelligent, scalable systems at the intersection of AI and finance.</p>
-      <div class="acts"><a class="btn" href="#alterego">View projects</a><a class="btn ghost" href="mailto:prakyath238@gmail.com">Say hello</a></div>
+      <div class="acts"><a class="btn" href="#koodu">View projects</a><a class="btn ghost" href="mailto:prakyath238@gmail.com">Say hello</a></div>
     </section>
 
     <section class="stop slab" id="ident" aria-labelledby="ident-t">
@@ -54,7 +54,7 @@
         </div>
       </div>
       <dl class="record">
-        <div><dt>Education</dt><dd><strong>Vellore Institute of Technology (VIT)</strong>B.Tech. in Computer Science &amp; Engineering and Business Systems<br>2024 – 2028, CGPA 8.62</dd></div>
+        <div><dt>Education</dt><dd><strong>Vellore Institute of Technology (VIT)</strong>B.Tech. in Computer Science &amp; Engineering and Business Systems<br>2024 – 2028, CGPA 8.72</dd></div>
         <div><dt>Achievement</dt><dd><strong>Runner-Up, Reverse Coding</strong>Yantra’26, VIT Vellore’s annual flagship technical fest. A reverse engineering hackathon.</dd></div>
         <div><dt>Interests</dt><dd>FinTech, Healthcare Tech, Workflow Automation, Data Science, Semantic Search</dd></div>
       </dl>
@@ -72,6 +72,16 @@
       </div>
     </section>
 
+    <section class="stop shard" id="koodu" data-name="Koodu" aria-labelledby="koodu-t" style="--h:#dcff8f">
+      <div class="pins"><h3>Built with</h3><ul><li>FastAPI</li><li>SQLite</li><li>React</li><li>TypeScript</li><li>Sarvam AI</li><li>Docker</li><li>Caddy</li><li>AWS Lightsail</li></ul></div>
+      <div class="data">
+        <h2 id="koodu-t">Koodu</h2>
+        <p class="tag">Family Connection Web App with AI Phone Calls</p>
+        <p>Made by a team of three for Sarvam’s Year-End Hackathon. I worked across the full stack: the web app foundation, camera sharing, server core and database. I built a phone call that tells grandparents family news and photo descriptions in their own language, with consent checks before and during use. I also developed the AI features on Sarvam models, including Ask Koodu, which answers questions from what the family has shared, with spend limits. Deployed with Docker on an AWS Lightsail server with HTTPS.</p>
+        <div class="acts"><a class="btn" href="https://koodu.duckdns.org" target="_blank" rel="noopener">Open live site<span class="vh"> for Koodu</span></a><a class="btn ghost" href="https://github.com/praky826/koodu" target="_blank" rel="noopener">Open repository<span class="vh"> for Koodu on GitHub</span></a><button type="button" class="btn ghost" data-inspect="koodu">Inspect hologram</button></div>
+      </div>
+    </section>
+
     <section class="stop shard" id="alterego" data-name="ALTER-EGO" aria-labelledby="alterego-t" style="--h:#ffe3c4">
       <div class="pins"><h3>Built with</h3><ul><li>FastAPI</li><li>PostgreSQL</li><li>Pinecone</li><li>OpenAI GPT-4</li><li>React</li><li>Three.js</li><li>Tailwind CSS</li></ul></div>
       <div class="data">
@@ -79,16 +89,6 @@
         <p class="tag">AI-Powered Digital Personality Analyzer</p>
         <p>An AI platform that analyzes YouTube watch history to generate an interactive 3D digital avatar representing user behavior and interests. Features sentiment analysis, topic clustering pipelines, Pinecone vector search for semantic retrieval, and a conversational AI twin interface.</p>
         <div class="acts"><a class="btn" href="https://github.com/praky826/Alter-ego" target="_blank" rel="noopener">Open repository<span class="vh"> for ALTER-EGO on GitHub</span></a><button type="button" class="btn ghost" data-inspect="alterego">Inspect hologram</button></div>
-      </div>
-    </section>
-
-    <section class="stop shard" id="finvista" data-name="FINVISTA" aria-labelledby="finvista-t" style="--h:#dcff8f">
-      <div class="pins"><h3>Built with</h3><ul><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li></ul></div>
-      <div class="data">
-        <h2 id="finvista-t">FINVISTA</h2>
-        <p class="tag">Financial Analytics &amp; Management Platform</p>
-        <p>A comprehensive financial analytics platform supporting both personal and business finance. Features automated financial evaluation engines, intelligent alert systems for credit utilization and EMI tracking, taxation analysis for Indian tax regimes, and interactive dashboards for assets, liabilities, and investments.</p>
-        <div class="acts"><a class="btn" href="https://github.com/praky826/Finvista" target="_blank" rel="noopener">Open repository<span class="vh"> for FINVISTA on GitHub</span></a><button type="button" class="btn ghost" data-inspect="finvista">Inspect hologram</button></div>
       </div>
     </section>
 
@@ -123,7 +123,7 @@
 <nav class="route" aria-label="Sections">
   <a id="prev" class="step off" href="#arrival" aria-label="Previous stop">‹</a>
   <button type="button" id="route-toggle" aria-expanded="false" aria-controls="route"><span id="now">Home</span></button>
-  <ol id="route"><li style="--k:0"><a href="#arrival">Home</a></li><li style="--k:1"><a href="#ident">About</a></li><li style="--k:2"><a href="#skills">Skills</a></li><li style="--k:3"><a href="#alterego">ALTER-EGO</a></li><li style="--k:4"><a href="#finvista">FINVISTA</a></li><li style="--k:5"><a href="#dosedoctor">Dose Doctor</a></li><li style="--k:6"><a href="#dosedost">DoseDost</a></li><li style="--k:7"><a href="#uplink">Contact</a></li></ol>
+  <ol id="route"><li style="--k:0"><a href="#arrival">Home</a></li><li style="--k:1"><a href="#ident">About</a></li><li style="--k:2"><a href="#skills">Skills</a></li><li style="--k:3"><a href="#koodu">Koodu</a></li><li style="--k:4"><a href="#alterego">ALTER-EGO</a></li><li style="--k:5"><a href="#dosedoctor">Dose Doctor</a></li><li style="--k:6"><a href="#dosedost">DoseDost</a></li><li style="--k:7"><a href="#uplink">Contact</a></li></ol>
   <div id="cart" aria-hidden="true"></div>
   <a id="next" class="step" href="#ident" aria-label="Next stop">›</a>
 </nav>
