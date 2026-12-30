@@ -90,7 +90,7 @@ export const buildingMat = () => new THREE.ShaderMaterial({
         float curtain = step(.62,r2)*step(h21(id+3.3),.8);
         shade = mix(shade, .62+.12*sin(f.x*cell.x*14.), curtain);
         shade = mix(shade,.68,smoothstep(70.,150.,dist));
-        vec3 glass = mix(vec3(.012,.022,.028), vec3(.05,.10,.12), pow(1.-abs(dot(V,vN)),3.))
+        vec3 glass = mix(vec3(.012,.022,.028), vec3(.05,.10,.12), pow(max(1.-abs(dot(V,vN)),0.),3.))
                    + .05*vec3(.9,.5,.3)*smoothstep(.6,1.,vnoise(uv*.5+s*9.));
         vec3 w = mix(glass, lamp*shade*(.55+.75*r2), mix(lit, dens*.8, lod));
         // wall: wet concrete, streaks, floor joints
@@ -130,7 +130,7 @@ export const propMat = () => new THREE.ShaderMaterial({
   fragmentShader: COMMON + /* glsl */`
     varying vec4 vC; varying vec3 vW; varying vec3 vN;
     void main(){ vec3 n = normalize(vN); vec3 V = normalize(cameraPosition-vW);
-      float rim = pow(1.-max(dot(n,V),0.),4.);
+      float rim = pow(max(1.-max(dot(n,V),0.),0.),4.);
       vec3 c = vC.rgb*(.10+.10*max(n.y,0.)) + vC.rgb*signLight(vW,n)*.8 + rim*vec3(.06,.10,.115);
       c = mix(c, vC.rgb, clamp(vC.a,0.,1.)) + vC.rgb*max(vC.a-1.,0.);
       gl_FragColor = vec4(applyFog(c,vW),1.); }`,
@@ -169,7 +169,7 @@ export const groundShader = {
       R += texture2D(tDiffuse,uv).rgb*.30;
       R += texture2D(tDiffuse,uv+vec2(.001,bl)).rgb*.22; R += texture2D(tDiffuse,uv-vec2(.001,bl)).rgb*.22;
       R += texture2D(tDiffuse,uv+vec2(-.002,bl*2.1)).rgb*.13; R += texture2D(tDiffuse,uv-vec2(-.002,bl*2.1)).rgb*.13;
-      vec3 V = normalize(cameraPosition-vW); float fr = .10+.90*pow(1.-max(V.y,0.),4.);
+      vec3 V = normalize(cameraPosition-vW); float fr = .10+.90*pow(max(1.-max(V.y,0.),0.),4.);
       vec3 noMirror = L*.5 + vec3(.050,.046,.044)*(.3+n);
       c += mix(noMirror, R, uMirror)*fr*mix(.42,.95,pud);
       gl_FragColor = vec4(applyFog(c,vW),1.);
@@ -212,7 +212,7 @@ export const holoMat = (color, o = {}) => new THREE.ShaderMaterial({
       vec4 w = modelMatrix*p; float g = step(.992,fract(sin(floor(uTime*9.)*12.9+floor(w.y*1.5))*437.5)); w.x += g*.7;
       vW = w.xyz; vN = normalize(mat3(modelMatrix)*n); gl_Position = projectionMatrix*viewMatrix*w; }`,
   fragmentShader: /* glsl */`uniform vec3 uC; uniform float uTime,uK,uFill; varying vec3 vW; varying vec3 vN;
-    void main(){ vec3 V = normalize(cameraPosition-vW); float fr = pow(1.-abs(dot(normalize(vN),V)),1.8);
+    void main(){ vec3 V = normalize(cameraPosition-vW); float fr = pow(max(1.-abs(dot(normalize(vN),V)),0.),1.8);
       float sc = .62+.38*sin(vW.y*17.-uTime*3.); float bar = smoothstep(.96,1.,fract(vW.y*.045-uTime*.12))*.6;
       gl_FragColor = vec4(uC*(uFill+fr*.85+bar)*sc*uK,1.); }`,
 });
@@ -232,7 +232,7 @@ export const beamMat = (color, k = .3) => new THREE.ShaderMaterial({
   blending: THREE.AdditiveBlending, side: THREE.DoubleSide,
   vertexShader: `varying vec2 vUv; varying vec3 vN; varying vec3 vW; void main(){ vUv=uv; vec4 w=modelMatrix*vec4(position,1.); vW=w.xyz; vN=normalize(mat3(modelMatrix)*normal); gl_Position=projectionMatrix*viewMatrix*w; }`,
   fragmentShader: `uniform vec3 uC; uniform float uK,uTime; varying vec2 vUv; varying vec3 vN; varying vec3 vW;
-    void main(){ float e=abs(dot(normalize(vN),normalize(cameraPosition-vW))); float a=pow(1.-vUv.y,1.6)*smoothstep(0.,.7,e)*(.85+.15*sin(vUv.x*80.+uTime)); gl_FragColor=vec4(uC*a*uK,1.); }`,
+    void main(){ float e=abs(dot(normalize(vN),normalize(cameraPosition-vW))); float a=pow(max(1.-vUv.y,0.),1.6)*smoothstep(0.,.7,e)*(.85+.15*sin(vUv.x*80.+uTime)); gl_FragColor=vec4(uC*a*uK,1.); }`,
 });
 
 export const gradeShader = {
