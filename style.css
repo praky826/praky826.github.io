@@ -79,7 +79,7 @@ p, dd { text-wrap: pretty; }
 }
 .hero h1 {
   grid-row: 2; grid-column: 1 / -1;
-  font-size: min((100vw - 2 * var(--m)) / 4.45, 27.5svh);
+  font-size: min((100vw - 2 * var(--m)) / 5.77, 27.5svh);
   line-height: 0.92; letter-spacing: -0.06em; font-weight: 700;
   padding-bottom: 0.1em; margin-top: -0.06em;
   white-space: nowrap;
@@ -87,7 +87,8 @@ p, dd { text-wrap: pretty; }
 .hero .line { display: block; }
 .hero .line > span { display: block; width: max-content; }
 .hero .line:first-child > span { margin-left: -0.067em; }
-.hero .line:last-child > span { margin-left: auto; margin-right: 0.035em; }
+/* Fixed offset: the tail of the y drops between the T and the dot of the j */
+.hero .line:last-child > span { margin-left: 1.33em; }
 .hero-text { grid-column: 1 / span 5; grid-row: 1; display: flex; flex-direction: column; }
 .lead { font-size: var(--s-lead); line-height: 1.18; letter-spacing: -0.02em; font-weight: 500; max-width: 22em; }
 .hero-open { margin-top: 1em; color: var(--soft); }
@@ -201,6 +202,7 @@ tbody tr:hover { background: var(--pale); }
   .hero { height: auto; min-height: calc(100svh - var(--bar)); grid-template-rows: auto minmax(300px, 1fr) auto; }
   .portrait { height: 0; min-height: 100%; }
   .hero-links { margin-top: 0; }
+  .hero .line:last-child > span { margin-left: auto; margin-right: 0.035em; }
   .hero h1 { grid-row: 3; font-size: calc((100vw - 2 * var(--m)) / 4.45); }
   .portrait { grid-column: 1 / span 5; grid-row: 2; }
   .tile { grid-column: 6 / -1; grid-row: 2; }
