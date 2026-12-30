@@ -173,7 +173,7 @@ new ResizeObserver(() => { measure(); }).observe($('main'));
 async function boot() {
   THREE.ColorManagement.enabled = false;
   const gl = document.createElement('canvas').getContext('webgl2'); if (!gl) throw new Error('WebGL2 unavailable'); gl.getExtension('WEBGL_lose_context')?.loseContext();
-  await Promise.all(['100px Bungee', '100px "Tilt Neon"', '800 100px "Saira"'].map(f => document.fonts.load(f, 'PRAKYATH')).concat(document.fonts.load('700 100px "Noto Sans Tamil"', 'வேலூர்')));
+  await Promise.all(['100px Bungee', '100px "Tilt Neon"', '800 100px "Saira"'].map(f => document.fonts.load(f, 'PRAKYATH')));
   renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: false, powerPreference: 'high-performance' }); renderer.outputColorSpace = THREE.LinearSRGBColorSpace; renderer.setClearColor('#070d10');
   cam = new THREE.PerspectiveCamera(46, W / H, .5, 900); cam.layers.enable(1);
   city = buildCity({ mobile }); holo = buildHolograms(city.scene, { mobile }); plan();

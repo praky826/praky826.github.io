@@ -8,7 +8,7 @@ A portfolio for Prakyath Tejsundar as a drone flight through a rainy night distr
 - **Project panels** are data cartridges. The contacts on the edge are the tech stack.
 - **Contact** is the uplink mast, looking back over everything you flew past.
 
-The altitude and heading instruments read the real camera. Local shop signs are in Tamil, since this is Vellore: tea, bank, pharmacy, rain, night, restaurant, mirror, Vellore.
+The altitude and heading instruments read the real camera.
 
 ## Run
 
@@ -46,4 +46,4 @@ Ideas only; no code, art or text was taken. These were read through search resul
 ## Vendored
 
 - three.js r170 and addons, MIT: `vendor/three/LICENSE`
-- Saira, Bungee, Tilt Neon, Noto Sans Tamil, SIL Open Font License 1.1: `vendor/fonts/LICENSES.txt`
+- Saira, Bungee, Tilt Neon, SIL Open Font License 1.1: `vendor/fonts/LICENSES.txt`

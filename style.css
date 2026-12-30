@@ -1,7 +1,6 @@
 @font-face{font-family:"Saira";src:url(vendor/fonts/saira.woff2) format("woff2");font-weight:100 900;font-stretch:50% 125%;font-display:swap}
 @font-face{font-family:"Bungee";src:url(vendor/fonts/bungee.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Tilt Neon";src:url(vendor/fonts/tilt-neon.woff2) format("woff2");font-display:swap}
-@font-face{font-family:"Noto Sans Tamil";src:url(vendor/fonts/noto-sans-tamil.woff2) format("woff2");font-weight:700;font-display:swap}
 
 :root{
   --ink:#070d10; --slab:rgba(6,12,15,.9); --bone:#edf1e8; --dim:#a9b8b5; --rule:rgba(190,214,208,.22);

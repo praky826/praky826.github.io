@@ -39,14 +39,6 @@ const SKILLS = [
   ['PostgreSQL', 'data', 'box', 3.2, 5.1, 8.5, -98.0],
 ];
 
-// Tamil shop words: tea, bank, pharmacy, Vellore, night, rain, restaurant, mirror
-const LOCAL = [
-  ['தேநீர்', 'tube', 2.2, 10.4, 7.2, 4, HUES.local], ['வேலூர்', 'box', 2.6, 9.4, 21, -8, '#ffb041'], ['இரவு', 'tube', 2.6, 9.6, 13.5, -40, '#ff6f9f'],
-  ['உணவகம்', 'box', 2, -9.4, 15.5, -36, '#ff4a2e'], ['மழை', 'tube', 2.6, 10.6, 9, -150, '#9df2e6'], ['வங்கி', 'box', 3.4, -9.4, 17, -240, '#dcff8f'],
-  ['மருந்தகம்', 'box', 3.2, -8.6, 9.5, -362, '#ff6f9f'], ['கண்ணாடி', 'tube', 3, 9.2, 14, -172, '#ffe3c4'], ['தேநீர்', 'box', 2, -10.6, 6.8, -296, '#ffb041'],
-  ['வேலூர்', 'tube', 3, 9.6, 10, -322, '#9df2e6'], ['இரவு', 'box', 2.4, -10.4, 12, 40, '#ff4a2e'], ['உணவகம்', 'tube', 2.3, 9.6, 9, 30, '#dcff8f'], ['மழை', 'box', 2.6, 10.2, 20, 58, '#9df2e6'],
-];
-
 export function buildCity({ mobile }) {
   const scene = new THREE.Scene();
   const R = rng(826);
@@ -140,7 +132,6 @@ export function buildCity({ mobile }) {
     scene.add(m); signs[t] = m;
     if (Math.abs(x) > 7) { const e = Math.sign(x) * (Math.abs(x) + m.userData.w / 2), len = 13 - Math.abs(e); if (len > 0) for (const q of [-.35, .35]) P(Math.sign(x) * (13 - len / 2), y + q * h, z, len, .14, .14, '#69767a'); }
   }
-  for (const [text, kind, h, x, y, z, hue] of LOCAL) scene.add(makeSign({ text, kind, hue, h, p: [x, y, z], bad: R() > .7 ? .6 : 0 }));
 
   // ---- uplink mast
   { const { p: [x, , z], roof } = SITES.uplink; const h = 46;
@@ -189,7 +180,6 @@ export function buildCity({ mobile }) {
   // ---- sign lights: a pool, the nearest dozen are active
   const pool = []; const lamp = (p, hue, k = 1, w = .02) => pool.push({ p: new THREE.Vector3(...p), c: new THREE.Vector3(...col(hue)).multiplyScalar(k), w });
   for (const [, cat, , h, x, y, z] of SKILLS) lamp([x, y, z + 2.5], HUES[cat], .85 + h * .05, .03);
-  for (const [, , , x, y, z, hue] of LOCAL) lamp([x, y, z + 2], hue, .9, .03);
   for (const s of siteList) lamp([s.p[0], s.roof + 10, s.p[2] + 2], s.hue, 1.7, .006);
   lamp([0, 40, 42], '#ff4a2e', 2.2, .003); lamp([0, 54, 42], '#ffe0bd', 1.5, .004);
   for (let z = 104; z > -500; z -= 52) lamp([0, 8, z], '#ffb066', .8, .014);

@@ -4,12 +4,11 @@ import { U, COMMON } from './shaders.js';
 
 export const HUES = { ai: '#ff4a2e', backend: '#ffb041', frontend: '#9df2e6', mobile: '#ff6f9f', data: '#dcff8f', local: '#ffd9a0' };
 
-const F = { block: 'Bungee', tube: '"Tilt Neon"', plain: '"Saira"', ta: '"Noto Sans Tamil"' };
+const F = { block: 'Bungee', tube: '"Tilt Neon"', plain: '"Saira"' };
 
 // kinds: blade (stacked letters), box (lit panel, dark letters), tube (bent glass on a dark tray)
 function paint(text, kind, hue) {
   const c = document.createElement('canvas'), g = c.getContext('2d');
-  const tamil = /[\u0B80-\u0BFF]/.test(text);
   const rr = (x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); };
   if (kind === 'blade') {
     const ch = [...text], s = 128, gap = 112;
@@ -20,7 +19,7 @@ function paint(text, kind, hue) {
     g.font = `${s * .86}px ${F.block}`; g.textAlign = 'center'; g.textBaseline = 'middle';
     ch.forEach((l, i) => { g.fillStyle = hue; g.fillText(l, 90, 102 + i * gap); });
   } else {
-    const font = tamil ? `700 118px ${F.ta}` : kind === 'tube' ? `132px ${F.tube}` : `112px ${F.block}`;
+    const font = kind === 'tube' ? `132px ${F.tube}` : `112px ${F.block}`;
     g.font = font; const w = Math.ceil(g.measureText(text).width);
     c.width = w + 120; c.height = 210;
     g.font = font; g.textAlign = 'center'; g.textBaseline = 'middle';
