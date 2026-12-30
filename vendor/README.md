@@ -1,0 +1,2 @@
+- `matter.min.js`: matter-js 0.20.0, MIT, https://github.com/liabru/matter-js (licence in `matter-js.LICENSE.txt`)
+- `../fonts/`: Bagel Fat One and Gabarito, SIL Open Font License 1.1 (licence texts alongside)

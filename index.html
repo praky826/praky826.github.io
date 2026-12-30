@@ -1,471 +1,124 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Prakyath Tejsundar — AI, Full-Stack & FinTech Developer</title>
-  <meta name="description" content="Portfolio of Prakyath Tejsundar — Computer Science student at VIT Vellore specializing in AI, Full-Stack, and FinTech development." />
-  <meta name="keywords" content="Prakyath Tejsundar, portfolio, AI developer, full-stack, FinTech, FastAPI, React, Python" />
-  <meta name="author" content="Prakyath Tejsundar" />
-
-  <!-- Open Graph -->
-  <meta property="og:title" content="Prakyath Tejsundar — Developer Portfolio" />
-  <meta property="og:description" content="AI, Full-Stack & FinTech developer building intelligent systems and scalable applications." />
-  <meta property="og:type" content="website" />
-
-  <link rel="stylesheet" href="style.css" />
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧑‍💻</text></svg>" />
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prakyath Tejsundar | AI, Full-Stack &amp; FinTech Developer</title>
+<meta name="description" content="Portfolio of Prakyath Tejsundar, Computer Science student at VIT Vellore building AI, full-stack and FinTech projects. This one comes with stickers.">
+<meta name="author" content="Prakyath Tejsundar">
+<meta name="theme-color" content="#FFA3D8">
+<meta property="og:title" content="Prakyath Tejsundar | Developer Portfolio">
+<meta property="og:description" content="AI, full-stack and FinTech developer. Peel the stickers.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='44' fill='%23FFD91A' stroke='%231b1026' stroke-width='8'/><circle cx='36' cy='42' r='7' fill='%231b1026'/><circle cx='64' cy='42' r='7' fill='%231b1026'/><path d='M30 60Q50 82 70 60' fill='none' stroke='%231b1026' stroke-width='7' stroke-linecap='round'/></svg>">
+<link rel="preload" href="fonts/BagelFatOne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
+<svg class="sprite" width="0" height="0" aria-hidden="true"><symbol id="s-coin" viewBox="0 0 200 200"><g class="ei"><circle cx="100" cy="100" r="78"/></g><g class="ew"><circle cx="100" cy="100" r="78"/></g><g class="art"><circle cx="100" cy="100" r="78" fill="#FFD91A"/><circle cx="100" cy="100" r="60" fill="none" stroke-width="4"/><path d="M70 62H132M70 84H132M70 62H88C120 62 120 106 88 106H70L116 146" fill="none" stroke-width="12"/></g></symbol><symbol id="s-pill" viewBox="0 0 200 200"><g class="ei"><g transform="rotate(-32 100 100)"><rect x="20" y="62" width="160" height="76" rx="38"/></g></g><g class="ew"><g transform="rotate(-32 100 100)"><rect x="20" y="62" width="160" height="76" rx="38"/></g></g><g class="art"><g transform="rotate(-32 100 100)"><rect x="20" y="62" width="160" height="76" rx="38" fill="#fff"/><path d="M100 62H142A38 38 0 0 1 142 138H100Z" fill="#FF8FD0"/><circle cx="52" cy="92" r="11" fill="#fff"/><circle class="pu" cx="52" cy="92" r="4.6" fill="#1b1026" stroke="none"/><circle cx="80" cy="92" r="11" fill="#fff"/><circle class="pu" cx="80" cy="92" r="4.6" fill="#1b1026" stroke="none"/><path d="M56 110Q66 122.8 76 110" fill="none"/><path d="M120 78H142" stroke="#fff" stroke-width="8"/></g></g></symbol><symbol id="s-bug" viewBox="0 0 200 200"><g class="ei"><path d="M54 92L24 76M52 118H18M58 144L30 164M146 92L176 76M148 118H182M142 144L170 164M84 48L70 24M116 48L130 24" fill="none"/><ellipse cx="100" cy="118" rx="50" ry="56"/><circle cx="100" cy="66" r="32"/></g><g class="ew"><path d="M54 92L24 76M52 118H18M58 144L30 164M146 92L176 76M148 118H182M142 144L170 164M84 48L70 24M116 48L130 24" fill="none"/><ellipse cx="100" cy="118" rx="50" ry="56"/><circle cx="100" cy="66" r="32"/></g><g class="art"><path d="M54 92L24 76M52 118H18M58 144L30 164M146 92L176 76M148 118H182M142 144L170 164M84 48L70 24M116 48L130 24" fill="none"/><ellipse cx="100" cy="118" rx="50" ry="56" fill="#FF5A36"/><circle cx="100" cy="66" r="32" fill="#1b1026"/><path d="M100 98V174" /><circle cx="76" cy="122" r="9" fill="#1b1026"/><circle cx="124" cy="122" r="9" fill="#1b1026"/><circle cx="84" cy="150" r="6" fill="#1b1026"/><circle cx="116" cy="150" r="6" fill="#1b1026"/><circle cx="87" cy="64" r="12" fill="#fff"/><circle class="pu" cx="87" cy="64" r="5.0" fill="#1b1026" stroke="none"/><circle cx="113" cy="64" r="12" fill="#fff"/><circle class="pu" cx="113" cy="64" r="5.0" fill="#1b1026" stroke="none"/></g></symbol><symbol id="s-hello" viewBox="0 0 200 200"><g class="ei"><path d="M46 34H154Q180 34 180 60V112Q180 138 154 138H104L62 176L70 138H46Q20 138 20 112V60Q20 34 46 34Z"/></g><g class="ew"><path d="M46 34H154Q180 34 180 60V112Q180 138 154 138H104L62 176L70 138H46Q20 138 20 112V60Q20 34 46 34Z"/></g><g class="art"><path d="M46 34H154Q180 34 180 60V112Q180 138 154 138H104L62 176L70 138H46Q20 138 20 112V60Q20 34 46 34Z" fill="#2F4BFF"/><text x="100" y="102" font-size="50" fill="#fff" stroke="none" text-anchor="middle" >hello!</text></g></symbol><symbol id="s-flower" viewBox="0 0 200 200"><g class="ei"><circle cx="150.0" cy="100.0" r="31"/><circle cx="131.2" cy="139.1" r="31"/><circle cx="88.9" cy="148.7" r="31"/><circle cx="55.0" cy="121.7" r="31"/><circle cx="55.0" cy="78.3" r="31"/><circle cx="88.9" cy="51.3" r="31"/><circle cx="131.2" cy="60.9" r="31"/></g><g class="ew"><circle cx="150.0" cy="100.0" r="31"/><circle cx="131.2" cy="139.1" r="31"/><circle cx="88.9" cy="148.7" r="31"/><circle cx="55.0" cy="121.7" r="31"/><circle cx="55.0" cy="78.3" r="31"/><circle cx="88.9" cy="51.3" r="31"/><circle cx="131.2" cy="60.9" r="31"/></g><g class="art"><circle cx="150.0" cy="100.0" r="31" fill="#B79CFF"/><circle cx="131.2" cy="139.1" r="31" fill="#B79CFF"/><circle cx="88.9" cy="148.7" r="31" fill="#B79CFF"/><circle cx="55.0" cy="121.7" r="31" fill="#B79CFF"/><circle cx="55.0" cy="78.3" r="31" fill="#B79CFF"/><circle cx="88.9" cy="51.3" r="31" fill="#B79CFF"/><circle cx="131.2" cy="60.9" r="31" fill="#B79CFF"/><circle cx="100" cy="100" r="42" fill="#FFD91A"/><circle cx="86" cy="92" r="10" fill="#fff"/><circle class="pu" cx="86" cy="92" r="4.2" fill="#1b1026" stroke="none"/><circle cx="114" cy="92" r="10" fill="#fff"/><circle class="pu" cx="114" cy="92" r="4.2" fill="#1b1026" stroke="none"/><path d="M84 108Q100 127.2 116 108" fill="none"/></g></symbol><symbol id="s-bolt" viewBox="0 0 200 200"><g class="ei"><path d="M116 16L40 114H90L76 184L160 80H108Z"/></g><g class="ew"><path d="M116 16L40 114H90L76 184L160 80H108Z"/></g><g class="art"><path d="M116 16L40 114H90L76 184L160 80H108Z" fill="#FFD91A"/><path d="M106 46L70 94" stroke="#fff" stroke-width="8"/></g></symbol><symbol id="s-lens" viewBox="0 0 200 200"><g class="ei"><path d="M122 122L168 168" fill="none" class="fat"/><circle cx="84" cy="84" r="60"/></g><g class="ew"><path d="M122 122L168 168" fill="none" class="fat"/><circle cx="84" cy="84" r="60"/></g><g class="art"><path d="M124 124L168 168" stroke-width="30"/><path d="M130 130L168 168" stroke="#FF5A36" stroke-width="18"/><circle cx="84" cy="84" r="60" fill="#6CC8FF"/><ellipse cx="84" cy="86" rx="42" ry="30" fill="#fff"/><g class="pu"><circle cx="84" cy="86" r="20" fill="#2F4BFF"/><circle cx="84" cy="86" r="8" fill="#1b1026"/></g><path d="M52 48L44 36M84 42V30M116 48L124 36" /></g></symbol><symbol id="s-heart" viewBox="0 0 200 200"><g class="ei"><path d="M100 176C14 118 12 66 42 42C68 24 92 38 100 60C108 38 132 24 158 42C188 66 186 118 100 176Z"/></g><g class="ew"><path d="M100 176C14 118 12 66 42 42C68 24 92 38 100 60C108 38 132 24 158 42C188 66 186 118 100 176Z"/></g><g class="art"><path d="M100 176C14 118 12 66 42 42C68 24 92 38 100 60C108 38 132 24 158 42C188 66 186 118 100 176Z" fill="#FF5A36"/><g transform="rotate(-28 100 104)"><rect x="46" y="86" width="108" height="38" rx="19" fill="#FFD91A"/><rect x="80" y="86" width="40" height="38" fill="#fff"/><path d="M92 98h.1M108 98h.1M92 112h.1M108 112h.1" stroke-width="7"/></g></g></symbol><symbol id="s-term" viewBox="0 0 200 200"><g class="ei"><rect x="20" y="36" width="160" height="128" rx="16"/></g><g class="ew"><rect x="20" y="36" width="160" height="128" rx="16"/></g><g class="art"><rect x="20" y="36" width="160" height="128" rx="16" fill="#1b1026"/><path d="M20 68V52Q20 36 36 36H164Q180 36 180 52V68Z" fill="#FF8FD0"/><path d="M42 52h.1M60 52h.1M78 52h.1" stroke-width="11"/><path d="M52 92L76 112L52 132M92 134H134" fill="none" stroke="#2FD07A" stroke-width="12"/></g></symbol><symbol id="s-lock" viewBox="0 0 200 200"><g class="ei"><path d="M66 92V66A34 34 0 0 1 134 66V92" fill="none" class="fat2"/><rect x="40" y="88" width="120" height="88" rx="18"/></g><g class="ew"><path d="M66 92V66A34 34 0 0 1 134 66V92" fill="none" class="fat2"/><rect x="40" y="88" width="120" height="88" rx="18"/></g><g class="art"><path d="M66 92V66A34 34 0 0 1 134 66V92" fill="none" stroke-width="24"/><rect x="40" y="88" width="120" height="88" rx="18"/><path d="M66 92V66A34 34 0 0 1 134 66V92" fill="none" stroke="#fff" stroke-width="12"/><rect x="40" y="88" width="120" height="88" rx="18" fill="#2FD07A"/><circle cx="78" cy="120" r="13" fill="#fff"/><circle class="pu" cx="78" cy="120" r="5.5" fill="#1b1026" stroke="none"/><circle cx="122" cy="120" r="13" fill="#fff"/><circle class="pu" cx="122" cy="120" r="5.5" fill="#1b1026" stroke="none"/><circle cx="100" cy="148" r="8" fill="#1b1026"/></g></symbol><symbol id="s-mega" viewBox="0 0 200 200"><g class="ei"><path d="M34 82L138 34V156L34 116Z"/><path d="M56 122L68 170H94L84 134"/><path d="M160 70L184 58M164 96H190M160 122L184 134" fill="none"/></g><g class="ew"><path d="M34 82L138 34V156L34 116Z"/><path d="M56 122L68 170H94L84 134"/><path d="M160 70L184 58M164 96H190M160 122L184 134" fill="none"/></g><g class="art"><path d="M34 82L138 34V156L34 116Z" fill="#FF8FD0"/><path d="M56 122L68 170H94L84 134" fill="#FF8FD0"/><path d="M160 70L184 58M164 96H190M160 122L184 134" fill="none"/><path d="M34 82L62 69V127L34 116Z" fill="#FFD91A"/><ellipse cx="138" cy="95" rx="13" ry="61" fill="#2F4BFF"/></g></symbol><symbol id="s-db" viewBox="0 0 200 200"><g class="ei"><path d="M34 50C34 16 166 16 166 50V150C166 184 34 184 34 150Z"/></g><g class="ew"><path d="M34 50C34 16 166 16 166 50V150C166 184 34 184 34 150Z"/></g><g class="art"><path d="M34 50C34 16 166 16 166 50V150C166 184 34 184 34 150Z" fill="#6CC8FF"/><ellipse cx="100" cy="50" rx="66" ry="25" fill="#fff"/><path d="M34 128C34 160 166 160 166 128" fill="none"/><circle cx="78" cy="96" r="13" fill="#fff"/><circle class="pu" cx="78" cy="96" r="5.5" fill="#1b1026" stroke="none"/><circle cx="122" cy="96" r="13" fill="#fff"/><circle class="pu" cx="122" cy="96" r="5.5" fill="#1b1026" stroke="none"/><path d="M88 114Q100 128.4 112 114" fill="none"/></g></symbol><symbol id="s-gear" viewBox="0 0 200 200"><g class="ei"><polygon points="160.5,86.3 179.2,88.9 179.2,111.1 160.5,113.7 155.1,128.3 167.8,142.4 153.5,159.5 137.5,149.4 124.0,157.2 124.7,176.1 102.8,180.0 97.0,161.9 81.7,159.2 70.0,174.2 50.7,163.0 57.9,145.5 47.9,133.6 29.4,137.6 21.7,116.6 38.5,107.8 38.5,92.2 21.7,83.4 29.4,62.4 47.9,66.4 57.9,54.5 50.7,37.0 70.0,25.8 81.7,40.8 97.0,38.1 102.8,20.0 124.7,23.9 124.0,42.8 137.5,50.6 153.5,40.5 167.8,57.6 155.1,71.7"/></g><g class="ew"><polygon points="160.5,86.3 179.2,88.9 179.2,111.1 160.5,113.7 155.1,128.3 167.8,142.4 153.5,159.5 137.5,149.4 124.0,157.2 124.7,176.1 102.8,180.0 97.0,161.9 81.7,159.2 70.0,174.2 50.7,163.0 57.9,145.5 47.9,133.6 29.4,137.6 21.7,116.6 38.5,107.8 38.5,92.2 21.7,83.4 29.4,62.4 47.9,66.4 57.9,54.5 50.7,37.0 70.0,25.8 81.7,40.8 97.0,38.1 102.8,20.0 124.7,23.9 124.0,42.8 137.5,50.6 153.5,40.5 167.8,57.6 155.1,71.7"/></g><g class="art"><polygon points="160.5,86.3 179.2,88.9 179.2,111.1 160.5,113.7 155.1,128.3 167.8,142.4 153.5,159.5 137.5,149.4 124.0,157.2 124.7,176.1 102.8,180.0 97.0,161.9 81.7,159.2 70.0,174.2 50.7,163.0 57.9,145.5 47.9,133.6 29.4,137.6 21.7,116.6 38.5,107.8 38.5,92.2 21.7,83.4 29.4,62.4 47.9,66.4 57.9,54.5 50.7,37.0 70.0,25.8 81.7,40.8 97.0,38.1 102.8,20.0 124.7,23.9 124.0,42.8 137.5,50.6 153.5,40.5 167.8,57.6 155.1,71.7" fill="#2FD07A"/><circle cx="100" cy="100" r="42" fill="#fff"/><circle cx="86" cy="94" r="11" fill="#fff"/><circle class="pu" cx="86" cy="94" r="4.6" fill="#1b1026" stroke="none"/><circle cx="114" cy="94" r="11" fill="#fff"/><circle class="pu" cx="114" cy="94" r="4.6" fill="#1b1026" stroke="none"/><path d="M88 112Q100 124.8 112 112" fill="none"/></g></symbol><symbol id="s-bot" viewBox="0 0 200 200"><g class="ei"><path d="M100 60V32" fill="none"/><circle cx="100" cy="28" r="10"/><rect x="16" y="92" width="22" height="40" rx="8"/><rect x="162" y="92" width="22" height="40" rx="8"/><rect x="34" y="58" width="132" height="110" rx="28"/></g><g class="ew"><path d="M100 60V32" fill="none"/><circle cx="100" cy="28" r="10"/><rect x="16" y="92" width="22" height="40" rx="8"/><rect x="162" y="92" width="22" height="40" rx="8"/><rect x="34" y="58" width="132" height="110" rx="28"/></g><g class="art"><path d="M100 60V32" fill="none"/><circle cx="100" cy="28" r="10" fill="#FF5A36"/><rect x="16" y="92" width="22" height="40" rx="8" fill="#FFD91A"/><rect x="162" y="92" width="22" height="40" rx="8" fill="#FFD91A"/><rect x="34" y="58" width="132" height="110" rx="28" fill="#B79CFF"/><circle cx="74" cy="102" r="18" fill="#fff"/><circle class="pu" cx="74" cy="102" r="7.6" fill="#1b1026" stroke="none"/><circle cx="126" cy="102" r="18" fill="#fff"/><circle class="pu" cx="126" cy="102" r="7.6" fill="#1b1026" stroke="none"/><rect x="68" y="132" width="64" height="20" rx="8" fill="#fff"/><path d="M84 132V152M100 132V152M116 132V152" stroke-width="4"/></g></symbol><symbol id="s-peel" viewBox="0 0 200 200"><g class="ei"><g transform="rotate(-9 100 100)"><ellipse cx="100" cy="100" rx="86" ry="54"/></g></g><g class="ew"><g transform="rotate(-9 100 100)"><ellipse cx="100" cy="100" rx="86" ry="54"/></g></g><g class="art"><g transform="rotate(-9 100 100)"><ellipse cx="100" cy="100" rx="86" ry="54" fill="#FF5A36"/><text x="100" y="94" font-size="44" fill="#fff" stroke="none" text-anchor="middle" >peel</text><text x="100" y="128" font-size="36" fill="#FFD91A" stroke="none" text-anchor="middle" >me</text></g></g></symbol><symbol id="s-runner" viewBox="0 0 200 200"><g class="ei"><polygon points="192.0,100.0 174.1,116.9 182.9,139.9 159.4,147.4 157.4,171.9 133.0,168.5 120.5,189.7 100.0,176.0 79.5,189.7 67.0,168.5 42.6,171.9 40.6,147.4 17.1,139.9 25.9,116.9 8.0,100.0 25.9,83.1 17.1,60.1 40.6,52.6 42.6,28.1 67.0,31.5 79.5,10.3 100.0,24.0 120.5,10.3 133.0,31.5 157.4,28.1 159.4,52.6 182.9,60.1 174.1,83.1"/></g><g class="ew"><polygon points="192.0,100.0 174.1,116.9 182.9,139.9 159.4,147.4 157.4,171.9 133.0,168.5 120.5,189.7 100.0,176.0 79.5,189.7 67.0,168.5 42.6,171.9 40.6,147.4 17.1,139.9 25.9,116.9 8.0,100.0 25.9,83.1 17.1,60.1 40.6,52.6 42.6,28.1 67.0,31.5 79.5,10.3 100.0,24.0 120.5,10.3 133.0,31.5 157.4,28.1 159.4,52.6 182.9,60.1 174.1,83.1"/></g><g class="art"><polygon points="192.0,100.0 174.1,116.9 182.9,139.9 159.4,147.4 157.4,171.9 133.0,168.5 120.5,189.7 100.0,176.0 79.5,189.7 67.0,168.5 42.6,171.9 40.6,147.4 17.1,139.9 25.9,116.9 8.0,100.0 25.9,83.1 17.1,60.1 40.6,52.6 42.6,28.1 67.0,31.5 79.5,10.3 100.0,24.0 120.5,10.3 133.0,31.5 157.4,28.1 159.4,52.6 182.9,60.1 174.1,83.1" fill="#FF5A36"/><circle cx="100" cy="100" r="60" fill="#FFD91A"/><text x="100" y="99" font-size="32" fill="#1b1026" stroke="none" text-anchor="middle" >Runner</text><text x="100" y="132" font-size="38" fill="#1b1026" stroke="none" text-anchor="middle" >Up</text></g></symbol></svg>
 
-  <!-- ═══════════════════════════════════════
-       NAVIGATION
-  ═══════════════════════════════════════ -->
-  <nav class="nav" id="nav" role="navigation" aria-label="Main navigation">
-    <div class="nav-inner">
-      <a href="#home" class="nav-logo" id="nav-logo">PT<span>.</span></a>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#home"     class="nav-link active" id="nav-home">Home</a></li>
-        <li><a href="#about"    class="nav-link"        id="nav-about">About</a></li>
-        <li><a href="#skills"   class="nav-link"        id="nav-skills">Skills</a></li>
-        <li><a href="#projects" class="nav-link"        id="nav-projects">Projects</a></li>
-        <li><a href="#contact"  class="nav-cta"         id="nav-contact">Contact Me</a></li>
-      </ul>
+<header class="nav">
+  <a class="brand" href="#home" aria-label="Prakyath Tejsundar, back to top">PT</a>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  <button class="motion js-only" type="button" aria-pressed="false" aria-label="Pause moving things" title="Pause moving things"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M7 5v14M17 5v14"/><path class="i-play" d="M7 4l13 8-13 8z"/></svg></button>
+</header>
+
+<main id="main">
+<section class="hero" id="home">
+  <h1><span class="vh">Prakyath Tejsundar</span><span class="name" aria-hidden="true"><span class="line"><span class="L" data-l="P" style="--r:-5deg;--c:#2F4BFF"><i>P</i></span><span class="L" data-l="R" style="--r:3deg;--c:#FF5A36"><i>R</i></span><span class="L" data-l="A" style="--r:5deg;--c:#FFD91A"><i>A</i></span><span class="L" data-l="K" style="--r:2deg;--c:#2FD07A"><i>K</i></span><span class="L" data-l="Y" style="--r:4deg;--c:#2F4BFF"><i>Y</i></span><span class="L" data-l="A" style="--r:-5deg;--c:#FF5A36"><i>A</i></span><span class="L" data-l="T" style="--r:-2deg;--c:#FFD91A"><i>T</i></span><span class="L" data-l="H" style="--r:-4deg;--c:#2FD07A"><i>H</i></span></span><span class="line"><span class="L" data-l="T" style="--r:-5deg;--c:#FFD91A"><i>T</i></span><span class="L" data-l="E" style="--r:-2deg;--c:#2FD07A"><i>E</i></span><span class="L" data-l="J" style="--r:-4deg;--c:#2F4BFF"><i>J</i></span><span class="L" data-l="S" style="--r:-3deg;--c:#FF5A36"><i>S</i></span><span class="L" data-l="U" style="--r:-5deg;--c:#FFD91A"><i>U</i></span><span class="L" data-l="N" style="--r:3deg;--c:#2FD07A"><i>N</i></span><span class="L" data-l="D" style="--r:5deg;--c:#2F4BFF"><i>D</i></span><span class="L" data-l="A" style="--r:2deg;--c:#FF5A36"><i>A</i></span><span class="L" data-l="R" style="--r:4deg;--c:#FFD91A"><i>R</i></span></span></span></h1>
+  <img class="me" src="assets/prakyath-sticker.webp" width="900" height="971" alt="Prakyath Tejsundar, with curly hair and clear-framed glasses, wearing a dark polo shirt" draggable="false">
+  <div class="card">
+    <p class="lead">Computer Science student at <b>VIT Vellore</b> building intelligent, scalable systems at the intersection of AI and finance.</p>
+    <div class="acts"><a class="btn" href="#projects">View projects</a><a class="btn alt" href="mailto:prakyath238@gmail.com">Say hello</a></div>
+    <p class="hint js-only">Peel a letter, throw a sticker, make a mess.</p>
+  </div>
+  <div class="pile" aria-hidden="true"></div>
+  <div class="ctrl js-only"><button type="button" id="shake">Shake the pile</button><button type="button" id="tidy" hidden>Fix my name</button></div>
+</section>
+
+<div class="tapes"><div class="tape t1" aria-hidden="true"><div class="run"><div class="seg"><span>Open to opportunities</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-hello"/></svg><span>Internships</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-bolt"/></svg><span>Collaborations</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-flower"/></svg><span>Freelance</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-mega"/></svg></div><div class="seg"><span>Open to opportunities</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-hello"/></svg><span>Internships</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-bolt"/></svg><span>Collaborations</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-flower"/></svg><span>Freelance</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-mega"/></svg></div><div class="seg"><span>Open to opportunities</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-hello"/></svg><span>Internships</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-bolt"/></svg><span>Collaborations</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-flower"/></svg><span>Freelance</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-mega"/></svg></div><div class="seg"><span>Open to opportunities</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-hello"/></svg><span>Internships</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-bolt"/></svg><span>Collaborations</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-flower"/></svg><span>Freelance</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-mega"/></svg></div></div></div><div class="tape t2" aria-hidden="true"><div class="run"><div class="seg"><span>AI</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-bot"/></svg><span>Full-stack</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-term"/></svg><span>FinTech</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-coin"/></svg><span>Healthcare Tech</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-pill"/></svg><span>Semantic Search</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-lens"/></svg></div><div class="seg"><span>AI</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-bot"/></svg><span>Full-stack</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-term"/></svg><span>FinTech</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-coin"/></svg><span>Healthcare Tech</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-pill"/></svg><span>Semantic Search</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-lens"/></svg></div><div class="seg"><span>AI</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-bot"/></svg><span>Full-stack</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-term"/></svg><span>FinTech</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-coin"/></svg><span>Healthcare Tech</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-pill"/></svg><span>Semantic Search</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-lens"/></svg></div><div class="seg"><span>AI</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-bot"/></svg><span>Full-stack</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-term"/></svg><span>FinTech</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-coin"/></svg><span>Healthcare Tech</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-pill"/></svg><span>Semantic Search</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-lens"/></svg></div></div></div></div>
+
+<section class="about" id="about">
+  <div class="wrap">
+    <div class="who">
+      <h2>A builder at heart, driven by curiosity</h2>
+      <p>I'm <b>Prakyath Tejsundar</b>, a Computer Science student at Vellore Institute of Technology, specializing in CS &amp; Business Systems. I'm also open to exploring Marketing and Cybersecurity.</p>
     </div>
-  </nav>
-
-  <main>
-
-    <!-- ═══════════════════════════════════════
-         HERO SECTION
-    ═══════════════════════════════════════ -->
-    <section class="hero section" id="home">
-      <div class="container">
-        <div class="hero-inner">
-
-          <!-- Left: Content -->
-          <div class="hero-content">
-            <div class="hero-badge reveal">
-              <span class="dot"></span>
-              Open to opportunities
-            </div>
-
-            <h1 class="hero-title reveal">
-              Hi, I'm<br />
-              <span class="name-highlight">Prakyath Tejsundar</span>
-            </h1>
-
-            
-
-            <p class="hero-desc reveal">
-              Computer Science student at <strong>VIT Vellore</strong> building intelligent,
-              scalable systems at the intersection of AI, finance.
-              
-            </p>
-
-            <div class="hero-actions reveal">
-              <a href="#projects" class="btn-primary" id="hero-view-projects">
-                View Projects
-                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </a>
-              <a href="mailto:prakyath238@gmail.com" class="btn-secondary" id="hero-contact">
-                Say Hello 👋
-              </a>
-            </div>
-
-            <div class="hero-social reveal">
-              <!-- GitHub -->
-              <a href="https://github.com/praky826" target="_blank" rel="noopener" aria-label="GitHub" id="social-github">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-              </a>
-              <!-- LinkedIn -->
-              <a href="https://linkedin.com/in/prakyath-tejsundar-4451573ab" target="_blank" rel="noopener" aria-label="LinkedIn" id="social-linkedin">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-              </a>
-              <!-- Email -->
-              <a href="mailto:prakyath238@gmail.com" aria-label="Email" id="social-email">
-                <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z"/></svg>
-              </a>
-            </div>
-          </div>
-
-          <!-- Right: Visual -->
-          <div class="hero-visual reveal">
-            <div class="hero-avatar-wrap">
-              <img
-                src="photo.jpeg"
-                alt="Prakyath Tejsundar"
-                class="hero-avatar"
-              />
-            </div>
-          </div>
-
-        </div>
+    <article class="pack">
+      <div class="hang"><i></i></div>
+      <div class="packin">
+        <h3>Vellore Institute of Technology (VIT)</h3>
+        <p>B.Tech. in Computer Science &amp; Engineering and Business Systems</p>
+        <dl><div><dt>Years</dt><dd>2024–2028</dd></div><div><dt>CGPA</dt><dd>8.62</dd></div><div><dt>Campus</dt><dd>Vellore</dd></div></dl>
       </div>
-    </section>
+    </article>
+    <article class="prize"><svg class="stk pop" viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-runner"/></svg><div><h3>Reverse Coding, Yantra'26</h3><p>Competed in a reverse engineering hackathon at VIT Vellore's annual technical fest and secured the runner-up position.</p></div></article>
+    <div class="ints"><h3>Things I'm into</h3><ul><li><svg class="stk pop" viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-coin"/></svg><span>FinTech</span></li><li><svg class="stk pop" viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-heart"/></svg><span>Healthcare Tech</span></li><li><svg class="stk pop" viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-gear"/></svg><span>Workflow Automation</span></li><li><svg class="stk pop" viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-db"/></svg><span>Data Science</span></li><li><svg class="stk pop" viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-lens"/></svg><span>Semantic Search</span></li></ul></div>
+  </div>
+</section>
 
-    <div class="divider container"></div>
+<section class="skills" id="skills">
+  <div class="wrap">
+    <div class="shead"><h2>Skills &amp; tech stack</h2><p>The languages, frameworks and tools I use to build end-to-end products. <span class="js-only">Every one of them peels off. Drag to try.</span></p></div>
+    <div class="sheets"><article class="sheet a"><header><h3>AI &amp; Machine Learning</h3><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-bot"/></svg></header><ul><li class="slot rect" style="--c:#B79CFF;--t:#1b1026;--r:-2deg"><span class="chip">Machine Learning</span></li><li class="slot round" style="--c:#FF5A36;--t:#1b1026;--r:5deg"><span class="chip">NLP</span></li><li class="slot pill" style="--c:#FFD91A;--t:#1b1026;--r:1deg"><span class="chip">Sentiment Analysis</span></li><li class="slot pill" style="--c:#FF8FD0;--t:#1b1026;--r:-1deg"><span class="chip">LLM Applications</span></li><li class="slot rect" style="--c:#2FD07A;--t:#1b1026;--r:2deg"><span class="chip">RAG Systems</span></li></ul></article><article class="sheet b"><header><h3>Backend &amp; APIs</h3><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-gear"/></svg></header><ul><li class="slot pill" style="--c:#2F4BFF;--t:#fff;--r:-3deg"><span class="chip">Python</span></li><li class="slot round" style="--c:#FFD91A;--t:#1b1026;--r:-4deg"><span class="chip">C</span></li><li class="slot round" style="--c:#2FD07A;--t:#1b1026;--r:4deg"><span class="chip">C++</span></li><li class="slot round" style="--c:#FF8FD0;--t:#1b1026;--r:-3deg"><span class="chip">R</span></li><li class="slot rect" style="--c:#FF5A36;--t:#1b1026;--r:2deg"><span class="chip">REST APIs</span></li><li class="slot pill" style="--c:#6CC8FF;--t:#1b1026;--r:-1deg"><span class="chip">SQLAlchemy</span></li></ul></article><article class="sheet c"><header><h3>Frontend</h3><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-term"/></svg></header><ul><li class="slot round" style="--c:#6CC8FF;--t:#1b1026;--r:-4deg"><span class="chip">React</span></li><li class="slot rect" style="--c:#2F4BFF;--t:#fff;--r:2deg"><span class="chip">TypeScript</span></li><li class="slot pill" style="--c:#2FD07A;--t:#1b1026;--r:-1deg"><span class="chip">Tailwind CSS</span></li><li class="slot round" style="--c:#FFD91A;--t:#1b1026;--r:4deg"><span class="chip">Vite</span></li></ul></article><article class="sheet d"><header><h3>Mobile</h3><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-hello"/></svg></header><ul><li class="slot pill" style="--c:#6CC8FF;--t:#1b1026;--r:-2deg"><span class="chip">Flutter</span></li><li class="slot round" style="--c:#B79CFF;--t:#1b1026;--r:5deg"><span class="chip">Dart</span></li><li class="slot rect" style="--c:#2FD07A;--t:#1b1026;--r:2deg"><span class="chip">Supabase</span></li></ul></article><article class="sheet e"><header><h3>Databases</h3><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-db"/></svg></header><ul><li class="slot rect" style="--c:#FF8FD0;--t:#1b1026;--r:-3deg"><span class="chip">PostgreSQL</span></li></ul></article></div>
+    <button type="button" class="btn js-only" id="restick" hidden>Put the stickers back</button>
+  </div>
+</section>
 
-    <!-- ═══════════════════════════════════════
-         ABOUT SECTION
-    ═══════════════════════════════════════ -->
-    <section class="section" id="about">
-      <div class="container">
-        <div class="about-grid">
+<section class="projects" id="projects">
+  <div class="wrap">
+    <h2>Featured projects</h2>
+    <article class="proj ego" id="alter-ego"><div class="pic"><svg class="scene art" viewBox="0 0 520 420" aria-hidden="true"><path d="M20 404H500"/>
+<g transform="translate(56 80) rotate(-12)"><rect x="-34" y="-25" width="68" height="50" rx="10" fill="#FFD91A"/><path d="M-9 -12L13 0L-9 12Z" fill="#1b1026"/></g><g transform="translate(146 46) rotate(8)"><rect x="-34" y="-25" width="68" height="50" rx="10" fill="#FF8FD0"/><path d="M-9 -12L13 0L-9 12Z" fill="#1b1026"/></g><g transform="translate(238 92) rotate(-6)"><rect x="-34" y="-25" width="68" height="50" rx="10" fill="#2FD07A"/><path d="M-9 -12L13 0L-9 12Z" fill="#1b1026"/></g><path d="M66 124L96 156M150 86L152 126M222 128L208 152" stroke-dasharray="2 14"/>
+<path d="M78 300C30 290 22 246 36 218" fill="none" stroke-width="30"/><path d="M78 300C30 290 22 246 36 218" fill="none" stroke="#FF5A36" stroke-width="18"/>
+<path d="M70 404C44 300 60 176 158 172C256 168 276 300 252 404Z" fill="#FF5A36" /><path d="M138 174C120 140 148 136 150 160C152 124 180 132 172 162C190 138 206 156 186 176" fill="#1b1026"/>
+<circle cx="136" cy="240" r="25" fill="#fff"/><circle class="pu" cx="136" cy="240" r="10.5" fill="#1b1026" stroke="none"/><circle cx="192" cy="240" r="25" fill="#fff"/><circle class="pu" cx="192" cy="240" r="10.5" fill="#1b1026" stroke="none"/><path d="M134 288Q164 324 194 288Z" fill="#fff"/>
+<ellipse cx="398" cy="226" rx="106" ry="172" fill="#FFD91A"/><ellipse cx="398" cy="226" rx="84" ry="148" fill="#241a52"/>
+<clipPath id="mc"><ellipse cx="398" cy="226" rx="81" ry="145"/></clipPath><clipPath id="bc"><path d="M70 404C44 300 60 176 158 172C256 168 276 300 252 404Z"/></clipPath>
+<g clip-path="url(#mc)"><g transform="translate(556 10) scale(-1 1)"><g clip-path="url(#bc)"><path d="M40 250H280M40 300H280M40 350H280M110 160L60 420M158 150V420M206 160L260 420M60 300L158 172L256 300M60 400L158 300L256 400M100 250L158 350L216 250" fill="none" stroke="#2FD07A" stroke-width="3"/></g><path d="M70 404C44 300 60 176 158 172C256 168 276 300 252 404Z" fill="none" stroke="#2FD07A" stroke-width="6"/></g>
+<g stroke="#2FD07A" fill="none"><circle cx="364" cy="250" r="23"/><circle cx="420" cy="250" r="23"/><path d="M364 298Q392 330 422 298"/></g><g class="pu" fill="#2FD07A" stroke="none"><circle cx="364" cy="250" r="9"/><circle cx="420" cy="250" r="9"/></g></g>
+<path d="M340 130L372 100M350 152L396 108" stroke="#fff"/></svg></div><div class="info"><h3>ALTER-EGO</h3><p class="tag">AI-Powered Digital Personality Analyzer</p><p>An AI platform that analyzes YouTube watch history to generate an interactive 3D digital avatar representing user behavior and interests. Features sentiment analysis, topic clustering pipelines, Pinecone vector search for semantic retrieval, and a conversational AI twin interface.</p><ul class="tech" aria-label="Tech stack"><li>FastAPI</li><li>PostgreSQL</li><li>Pinecone</li><li>OpenAI GPT-4</li><li>React</li><li>Three.js</li><li>Tailwind CSS</li></ul><a class="btn" href="https://github.com/praky826/Alter-ego" target="_blank" rel="noopener">See ALTER-EGO on GitHub</a></div></article><article class="proj fin" id="finvista"><div class="pic"><svg class="scene art" viewBox="0 0 520 420" aria-hidden="true"><path d="M16 404H504"/><rect x="40" y="294" width="92" height="110" rx="12" fill="#6CC8FF"/><circle cx="70" cy="334" r="14" fill="#fff"/><circle class="pu" cx="70" cy="334" r="5.9" fill="#1b1026" stroke="none"/><circle cx="102" cy="334" r="14" fill="#fff"/><circle class="pu" cx="102" cy="334" r="5.9" fill="#1b1026" stroke="none"/><path d="M74 358Q86 372.4 98 358" fill="none"/><rect x="150" y="234" width="92" height="170" rx="12" fill="#FF8FD0"/><circle cx="180" cy="274" r="14" fill="#fff"/><circle class="pu" cx="180" cy="274" r="5.9" fill="#1b1026" stroke="none"/><circle cx="212" cy="274" r="14" fill="#fff"/><circle class="pu" cx="212" cy="274" r="5.9" fill="#1b1026" stroke="none"/><path d="M184 298Q196 312.4 208 298" fill="none"/><rect x="260" y="172" width="92" height="232" rx="12" fill="#FFD91A"/><circle cx="290" cy="212" r="14" fill="#fff"/><circle class="pu" cx="290" cy="212" r="5.9" fill="#1b1026" stroke="none"/><circle cx="322" cy="212" r="14" fill="#fff"/><circle class="pu" cx="322" cy="212" r="5.9" fill="#1b1026" stroke="none"/><path d="M294 236Q306 250.4 318 236" fill="none"/><rect x="370" y="104" width="92" height="300" rx="12" fill="#FF5A36"/><circle cx="400" cy="144" r="14" fill="#fff"/><circle class="pu" cx="400" cy="144" r="5.9" fill="#1b1026" stroke="none"/><circle cx="432" cy="144" r="14" fill="#fff"/><circle class="pu" cx="432" cy="144" r="5.9" fill="#1b1026" stroke="none"/><path d="M404 168Q416 182.4 428 168" fill="none"/>
+<path d="M30 236C110 236 130 186 196 178S290 132 330 112" fill="none" stroke-width="22"/><path d="M30 236C110 236 130 186 196 178S290 132 330 112" fill="none" stroke="#fff" stroke-width="10"/>
+<g transform="translate(170 100) rotate(-14)"><path d="M-20 50L-28 78M22 50L26 76M-52 4L-86 -14M52 2L82 -26" stroke-width="10"/><circle r="56" fill="#FFD91A"/><circle r="43" fill="none" stroke-width="4"/><path d="M-36 -18H36V-6Q32 8 18 8T2 -8H-2Q-4 8 -18 8T-36 -6Z" fill="#1b1026"/><path d="M-26 -11L-18 0M10 -11L18 0" stroke="#fff" stroke-width="4"/><path d="M-14 24Q4 36 18 20" fill="none"/></g></svg></div><div class="info"><h3>FINVISTA</h3><p class="tag">Financial Analytics &amp; Management Platform</p><p>A comprehensive financial analytics platform supporting both personal and business finance. Features automated financial evaluation engines, intelligent alert systems for credit utilization and EMI tracking, taxation analysis for Indian tax regimes, and interactive dashboards for assets, liabilities, and investments.</p><ul class="tech" aria-label="Tech stack"><li>FastAPI</li><li>PostgreSQL</li><li>SQLAlchemy</li><li>React</li><li>TypeScript</li><li>Tailwind CSS</li></ul><a class="btn" href="https://github.com/praky826/Finvista" target="_blank" rel="noopener">See FINVISTA on GitHub</a></div></article><div class="pair"><article class="proj doc" id="dose-doctor"><div class="pic"><svg class="scene art" viewBox="0 0 520 420" aria-hidden="true"><path d="M20 404H500"/>
+<path d="M168 300C110 310 96 270 88 226" fill="none" stroke-width="46"/><path d="M168 300C110 310 96 270 88 226" fill="none" stroke="#fff" stroke-width="34"/><circle cx="86" cy="208" r="24" fill="#FFD91A"/>
+<path d="M130 404C130 300 160 256 260 256S390 300 390 404Z" fill="#fff"/><path d="M222 250L260 330L298 250Z" fill="#2FD07A"/><path d="M260 330V404"/>
+<path d="M196 262C190 350 230 356 230 330M324 262C336 320 330 336 326 346" fill="none" stroke="#2F4BFF" stroke-width="10"/><circle cx="324" cy="360" r="17" fill="#FFD91A"/>
+<rect x="156" y="26" width="208" height="224" rx="26" fill="#fff"/><g fill="#1b1026" stroke="none"><rect x="188" y="122" width="16.5" height="16.5"/><rect x="188" y="138" width="16.5" height="16.5"/><rect x="188" y="202" width="16.5" height="16.5"/><rect x="204" y="186" width="16.5" height="16.5"/><rect x="204" y="202" width="16.5" height="16.5"/><rect x="236" y="186" width="16.5" height="16.5"/><rect x="236" y="202" width="16.5" height="16.5"/><rect x="252" y="42" width="16.5" height="16.5"/><rect x="252" y="90" width="16.5" height="16.5"/><rect x="252" y="186" width="16.5" height="16.5"/><rect x="268" y="186" width="16.5" height="16.5"/><rect x="268" y="202" width="16.5" height="16.5"/><rect x="284" y="202" width="16.5" height="16.5"/><rect x="300" y="186" width="16.5" height="16.5"/><rect x="316" y="138" width="16.5" height="16.5"/><rect x="316" y="202" width="16.5" height="16.5"/><rect x="332" y="186" width="16.5" height="16.5"/><rect x="332" y="202" width="16.5" height="16.5"/></g><rect x="178" y="50" width="70" height="70" rx="8" fill="#fff" stroke-width="12"/><rect class="pu" x="199" y="71" width="28" height="28" rx="4" fill="#1b1026" stroke="none"/><rect x="272" y="50" width="70" height="70" rx="8" fill="#fff" stroke-width="12"/><rect class="pu" x="293" y="71" width="28" height="28" rx="4" fill="#1b1026" stroke="none"/><path d="M216 150Q260 206 304 150Z" fill="#FF5A36"/>
+<g transform="translate(436 268) rotate(10)"><rect x="-44" y="-62" width="88" height="124" rx="10" fill="#FFD91A"/><rect x="-20" y="-74" width="40" height="22" rx="6" fill="#FF8FD0"/><path d="M-24 -26H24M-24 -2H24M-24 22H6" fill="none"/></g></svg></div><div class="info"><h3>Dose Doctor</h3><p class="tag">Doctor Prescription Management System</p><p>A healthcare platform enabling doctors to connect with patient profiles through QR-code-based identification. Supports prescription creation and management workflows with real-time Firebase synchronization, patient lookup, and secure doctor–patient data communication.</p><ul class="tech" aria-label="Tech stack"><li>Flutter</li><li>Firebase Firestore</li><li>QR Technology</li></ul><a class="btn" href="https://github.com/praky826/DoseDoctor" target="_blank" rel="noopener">See Dose Doctor on GitHub</a></div></article><svg class="stk seam" viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-heart"/></svg><article class="proj dost" id="dosedost"><div class="pic"><svg class="scene art" viewBox="0 0 520 420" aria-hidden="true"><path d="M20 404H500"/>
+<path d="M194 340V398H172M262 340V398H284" fill="none" stroke-width="12"/>
+<path d="M150 236C104 236 92 190 104 150" fill="none" stroke-width="12"/><circle cx="106" cy="138" r="17" fill="#FFD91A"/>
+<g transform="rotate(5 228 200)"><path d="M150 206V108A78 78 0 0 1 306 108V206Z" fill="#FF5A36"/><path d="M150 206H306V278A78 78 0 0 1 150 278Z" fill="#fff"/><path d="M176 112Q180 70 212 56" fill="none" stroke="#fff" stroke-width="11"/><circle cx="200" cy="150" r="24" fill="#fff"/><circle class="pu" cx="200" cy="150" r="10.1" fill="#1b1026" stroke="none"/><circle cx="258" cy="150" r="24" fill="#fff"/><circle class="pu" cx="258" cy="150" r="10.1" fill="#1b1026" stroke="none"/><path d="M200 236Q230 274 260 236Z" fill="#2F4BFF"/></g>
+<path d="M304 240C330 250 344 250 356 244" fill="none" stroke-width="12"/>
+<circle cx="372" cy="152" r="24" fill="#FF8FD0"/><circle cx="450" cy="152" r="24" fill="#FF8FD0"/><path d="M374 286L360 306M448 286L462 306"/><circle cx="411" cy="224" r="74" fill="#FFD91A"/><circle cx="411" cy="224" r="54" fill="#fff"/><path d="M411 188V224L436 240" fill="none" stroke-width="9"/><path d="M411 178h.1M411 270h.1M365 224h.1M457 224h.1" stroke-width="8"/></svg></div><div class="info"><h3>DoseDost</h3><p class="tag">Patient Medication Tracking Application</p><p>The patient-side companion app for the Dose Doctor ecosystem. Built with QR-based identification and profile management, real-time medication tracking via Firebase Firestore streams, and user-friendly medication schedule interfaces with secure doctor–patient synchronization.</p><ul class="tech" aria-label="Tech stack"><li>Flutter</li><li>Firebase Firestore</li><li>Dart</li></ul><a class="btn" href="https://github.com/praky826/DoseDost" target="_blank" rel="noopener">See DoseDost on GitHub</a></div></article></div>
+  </div>
+</section>
 
-          <!-- Left: Text -->
-          <div class="about-left">
-            <p class="section-label reveal">Who I Am</p>
-            <h2 class="section-title reveal">A builder at heart,<br />driven by curiosity</h2>
+<div class="tape t3" aria-hidden="true"><div class="run"><div class="seg"><span>Marketing</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-mega"/></svg><span>GenAI</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-bot"/></svg><span>Cybersecurity</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-lock"/></svg></div><div class="seg"><span>Marketing</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-mega"/></svg><span>GenAI</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-bot"/></svg><span>Cybersecurity</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-lock"/></svg></div><div class="seg"><span>Marketing</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-mega"/></svg><span>GenAI</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-bot"/></svg><span>Cybersecurity</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-lock"/></svg></div><div class="seg"><span>Marketing</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-mega"/></svg><span>GenAI</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-bot"/></svg><span>Cybersecurity</span><svg class="stk " viewBox="0 0 200 200" aria-hidden="true" ><use href="#s-lock"/></svg></div></div></div>
 
-            <div class="about-text reveal">
-              <p>
-                I'm <strong>Prakyath Tejsundar</strong>, a second-year Computer Science student at
-                <strong>Vellore Institute of Technology</strong>, specializing in CS &amp; Business Systems.
-              </p>
-              <p>
-                Open to Exploring the domains of Marketing and Cybersecurity.
-              </p>
-              
-            </div>
-
-            <div class="education-card reveal">
-              <div class="edu-icon">🏛️</div>
-              <h4>Vellore Institute of Technology (VIT)</h4>
-              <p class="edu-degree">B.Tech. in Computer Science &amp; Engineering and Business Systems</p>
-              <div class="edu-meta">
-                <span class="edu-badge">📅 2024 – 2028</span>
-                <span class="edu-badge">⭐ CGPA 8.62</span>
-                <span class="edu-badge">📍 Vellore</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: Cards -->
-          <div class="about-right">
-
-            <div class="achievement-card reveal">
-              <div class="achievement-icon">🏆</div>
-              <div>
-                <h4>Runner-Up — Reverse Coding</h4>
-                <p>Yantra'26 · VIT Vellore's annual flagship technical fest. Competed in a reverse engineering
-                hackathon and secured runner-up position.</p>
-              </div>
-            </div>
-
-            <div class="reveal">
-              <p style="font-size:0.8rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-light);margin-bottom:12px;">Areas of Interest</p>
-              <div class="interest-tags">
-                <span class="interest-tag">💰 FinTech</span>
-                <span class="interest-tag">🏥 Healthcare Tech</span>
-                <span class="interest-tag">⚙️ Workflow Automation</span>
-                <span class="interest-tag">📊 Data Science</span>
-                <span class="interest-tag">🔍 Semantic Search</span>
-              </div>
-            </div>
-
-          </div>
-        </div>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Let's build something great together</h2>
+    <div class="cgrid">
+      <div class="tag-hello"><div class="thead"><p class="th">Hello</p><p class="ts">my inbox is</p></div><p class="tb">always open</p></div>
+      <div class="cinfo">
+        <p>I'm currently looking for internships, collaborative projects and freelance opportunities in Marketing, GenAI and Cybersecurity. A chat about AI and tech is welcome too.</p>
+        <div class="mail"><a href="mailto:prakyath238@gmail.com">prakyath238@gmail.com</a><button type="button" id="copy" class="js-only">Copy</button></div>
+        <div class="acts"><a class="btn" href="https://github.com/praky826" target="_blank" rel="noopener">GitHub</a><a class="btn alt" href="https://linkedin.com/in/prakyath-tejsundar-4451573ab" target="_blank" rel="noopener">LinkedIn</a></div>
       </div>
-    </section>
-
-    <div class="divider container"></div>
-
-    <!-- ═══════════════════════════════════════
-         SKILLS SECTION
-    ═══════════════════════════════════════ -->
-    <section class="section skills-section" id="skills">
-      <div class="container">
-        <p class="section-label reveal">What I Work With</p>
-        <h2 class="section-title reveal">Skills &amp; Tech Stack</h2>
-        <p class="section-desc reveal">A curated set of languages, frameworks, and tools I use to build end-to-end products.</p>
-
-        <div class="skills-grid">
-
-          <div class="skill-category reveal">
-            <div class="skill-cat-header">
-              <div class="skill-cat-icon purple">🧠</div>
-              <h3>AI &amp; Machine Learning</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">Machine Learning</span>
-              <span class="skill-tag">NLP</span>
-              <span class="skill-tag">Sentiment Analysis</span>
-              <span class="skill-tag">LLM Applications</span>
-              <span class="skill-tag">RAG System </span>
-            </div>
-          </div>
-
-          <div class="skill-category reveal">
-            <div class="skill-cat-header">
-              <div class="skill-cat-icon blue">⚙️</div>
-              <h3>Backend &amp; APIs</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">REST APIs</span>
-              <span class="skill-tag">SQLAlchemy</span>
-              <span class="skill-tag">Python</span>
-              <span class="skill-tag">C</span>
-              <span class="skill-tag">C++</span>
-              <span class="skill-tag">R</span>
-            </div>
-          </div>
-
-          <div class="skill-category reveal">
-            <div class="skill-cat-header">
-              <div class="skill-cat-icon green">🌐</div>
-              <h3>Frontend</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">React</span>
-              <span class="skill-tag">TypeScript</span>
-              <span class="skill-tag">Tailwind CSS</span>
-              <span class="skill-tag">Vite</span>
-            </div>
-          </div>
-
-          <div class="skill-category reveal">
-            <div class="skill-cat-header">
-              <div class="skill-cat-icon orange">📱</div>
-              <h3>Mobile</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">Flutter</span>
-              <span class="skill-tag">Dart</span>
-              <span class="skill-tag">Supabase</span>
-            </div>
-          </div>
-
-          <div class="skill-category reveal">
-            <div class="skill-cat-header">
-              <div class="skill-cat-icon teal">🗄️</div>
-              <h3>Databases</h3>
-            </div>
-            <div class="skill-tags">
-              <span class="skill-tag">PostgreSQL</span>
-            </div>
-          </div>
-
-          
-
-        </div>
-      </div>
-    </section>
-
-    <div class="divider container"></div>
-
-    <!-- ═══════════════════════════════════════
-         PROJECTS SECTION
-    ═══════════════════════════════════════ -->
-    <section class="section" id="projects">
-      <div class="container">
-        <p class="section-label reveal">What I've Built</p>
-        <h2 class="section-title reveal">Featured Projects</h2>
-        <p class="section-desc reveal">End-to-end products across AI, FinTech, and Healthcare — from idea to deployment.</p>
-
-        <div class="projects-grid">
-
-          <!-- ALTER-EGO -->
-          <div class="project-card reveal" id="project-alter-ego">
-            <div class="project-header">
-              <div class="project-icon" style="background:#ede9fe;">🪞</div>
-              <div class="project-links">
-                <a href="https://github.com/praky826" target="_blank" rel="noopener"
-                   class="project-link" aria-label="View on GitHub" id="link-alter-ego-github">
-                  <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                </a>
-              </div>
-            </div>
-            <div>
-              <div class="project-name">ALTER-EGO</div>
-              <div class="project-tagline">AI-Powered Digital Personality Analyzer</div>
-            </div>
-            <p class="project-desc">
-              An AI platform that analyzes YouTube watch history to generate an interactive 3D digital
-              avatar representing user behavior and interests. Features sentiment analysis, topic clustering
-              pipelines, Pinecone vector search for semantic retrieval, and a conversational AI twin interface.
-            </p>
-            <div class="project-tech">
-              <span class="tech-badge">FastAPI</span>
-              <span class="tech-badge">PostgreSQL</span>
-              <span class="tech-badge">Pinecone</span>
-              <span class="tech-badge">OpenAI GPT-4</span>
-              <span class="tech-badge">React</span>
-              <span class="tech-badge">Three.js</span>
-              <span class="tech-badge">Tailwind CSS</span>
-            </div>
-          </div>
-
-          <!-- FINVISTA -->
-          <div class="project-card reveal" id="project-finvista">
-            <div class="project-header">
-              <div class="project-icon" style="background:#d1fae5;">📊</div>
-              <div class="project-links">
-                <a href="https://github.com/praky826" target="_blank" rel="noopener"
-                   class="project-link" aria-label="View on GitHub" id="link-finvista-github">
-                  <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                </a>
-              </div>
-            </div>
-            <div>
-              <div class="project-name">FINVISTA</div>
-              <div class="project-tagline">Financial Analytics &amp; Management Platform</div>
-            </div>
-            <p class="project-desc">
-              A comprehensive financial analytics platform supporting both personal and business finance.
-              Features automated financial evaluation engines, intelligent alert systems for credit
-              utilization and EMI tracking, taxation analysis for Indian tax regimes, and interactive
-              dashboards for assets, liabilities, and investments.
-            </p>
-            <div class="project-tech">
-              <span class="tech-badge">FastAPI</span>
-              <span class="tech-badge">PostgreSQL</span>
-              <span class="tech-badge">SQLAlchemy</span>
-              <span class="tech-badge">React</span>
-              <span class="tech-badge">TypeScript</span>
-              <span class="tech-badge">Tailwind CSS</span>
-            </div>
-          </div>
-
-          <!-- Dose Doctor -->
-          <div class="project-card reveal" id="project-dose-doctor">
-            <div class="project-header">
-              <div class="project-icon" style="background:#dbeafe;">🩺</div>
-              <div class="project-links">
-                <a href="https://github.com/praky826" target="_blank" rel="noopener"
-                   class="project-link" aria-label="View on GitHub" id="link-dose-doctor-github">
-                  <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                </a>
-              </div>
-            </div>
-            <div>
-              <div class="project-name">Dose Doctor</div>
-              <div class="project-tagline">Doctor Prescription Management System</div>
-            </div>
-            <p class="project-desc">
-              A healthcare platform enabling doctors to connect with patient profiles through
-              QR-code-based identification. Supports prescription creation and management workflows
-              with real-time Firebase synchronization, patient lookup, and secure doctor–patient
-              data communication.
-            </p>
-            <div class="project-tech">
-              <span class="tech-badge">Flutter</span>
-              <span class="tech-badge">Firebase Firestore</span>
-              <span class="tech-badge">QR Technology</span>
-            </div>
-          </div>
-
-          <!-- DoseDost -->
-          <div class="project-card reveal" id="project-dosedost">
-            <div class="project-header">
-              <div class="project-icon" style="background:#fce7f3;">💊</div>
-              <div class="project-links">
-                <a href="https://github.com/praky826" target="_blank" rel="noopener"
-                   class="project-link" aria-label="View on GitHub" id="link-dosedost-github">
-                  <svg viewBox="0 0 24 24"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                </a>
-              </div>
-            </div>
-            <div>
-              <div class="project-name">DoseDost</div>
-              <div class="project-tagline">Patient Medication Tracking Application</div>
-            </div>
-            <p class="project-desc">
-              The patient-side companion app for the Dose Doctor ecosystem. Built with QR-based
-              identification and profile management, real-time medication tracking via Firebase
-              Firestore streams, and user-friendly medication schedule interfaces with secure
-              doctor–patient synchronization.
-            </p>
-            <div class="project-tech">
-              <span class="tech-badge">Flutter</span>
-              <span class="tech-badge">Firebase Firestore</span>
-              <span class="tech-badge">Dart</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-    <div class="divider container"></div>
-
-    <!-- ═══════════════════════════════════════
-         CONTACT SECTION
-    ═══════════════════════════════════════ -->
-    <section class="section contact-section" id="contact">
-      <div class="container">
-        <div class="contact-inner">
-
-          <!-- Left: Links -->
-          <div>
-            <p class="section-label reveal">Get In Touch</p>
-            <h2 class="section-title reveal">Let's build something<br />great together</h2>
-            <p class="contact-tagline reveal">
-              Whether it's a project collaboration, internship opportunity, or just a chat about
-              AI and tech — my inbox is always open.
-            </p>
-
-            <div class="contact-links reveal">
-              <a href="mailto:prakyath238@gmail.com" class="contact-item" id="contact-email">
-                <div class="contact-item-icon email">✉️</div>
-                <div class="contact-item-text">
-                  <span class="label">Email</span>
-                  <span class="value">prakyath238@gmail.com</span>
-                </div>
-                <span class="contact-item-arrow">→</span>
-              </a>
-
-              <a href="https://github.com/praky826" target="_blank" rel="noopener" class="contact-item" id="contact-github">
-                <div class="contact-item-icon github">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="#1e293b"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
-                </div>
-                <div class="contact-item-text">
-                  <span class="label">GitHub</span>
-                  <span class="value">github.com/praky826</span>
-                </div>
-                <span class="contact-item-arrow">→</span>
-              </a>
-
-              <a href="https://linkedin.com/in/prakyath-tejsundar-4451573ab" target="_blank" rel="noopener" class="contact-item" id="contact-linkedin">
-                <div class="contact-item-icon linkedin">💼</div>
-                <div class="contact-item-text">
-                  <span class="label">LinkedIn</span>
-                  <span class="value">prakyath-tejsundar</span>
-                </div>
-                <span class="contact-item-arrow">→</span>
-              </a>
-            </div>
-          </div>
-
-          <!-- Right: CTA Box -->
-          <div class="reveal">
-            <div class="contact-cta-box">
-              <h3>Open to opportunities 🚀</h3>
-              <p>
-                I'm currently looking for internships, collaborative projects, and freelance
-                opportunities in Marketing,GenAI and CyberSecurity. Let's create something impactful.
-              </p>
-              <a href="mailto:prakyath238@gmail.com" class="cta-mailto" id="cta-send-email">
-                ✉️ Send me an email
-              </a>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- ═══════════════════════════════════════
-       FOOTER
-  ═══════════════════════════════════════ -->
-  <footer class="footer">
-    <div class="container">
-      <p>Designed &amp; built by <a href="https://github.com/praky826" target="_blank" rel="noopener">Prakyath Tejsundar</a> · 2024</p>
     </div>
-  </footer>
+    <p class="foot">Designed &amp; built by Prakyath Tejsundar</p>
+  </div>
+</section>
+</main>
 
-  <script src="script.js"></script>
+<div class="roll js-only">
+  <button type="button" id="peelall" hidden>Peel all off</button>
+  <button type="button" id="slap" aria-label="Slap a sticker on the page"><svg class="stk" viewBox="0 0 200 200" aria-hidden="true"><use href="#s-flower"/></svg><span>Slap one</span></button>
+</div>
+<p class="vh" role="status" id="say"></p>
+<script src="vendor/matter.min.js" defer></script>
+<script src="script.js" defer></script>
 </body>
 </html>
