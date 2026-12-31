@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { U, COMMON } from './shaders.js';
 
-export const HUES = { ai: '#ff4a2e', backend: '#ffb041', frontend: '#9df2e6', mobile: '#ff6f9f', data: '#dcff8f', local: '#ffd9a0' };
+export const HUES = { ai: '#ff4a2e', backend: '#ffb041', frontend: '#9df2e6', mobile: '#ff6f9f', data: '#dcff8f', code: '#ffd9a0', deploy: '#b9a6ff', local: '#ffd9a0' };
 
 const F = { block: 'Bungee', tube: '"Tilt Neon"', plain: '"Saira"' };
 
