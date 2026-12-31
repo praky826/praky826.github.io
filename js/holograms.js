@@ -4,39 +4,9 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { holoMat, pointMat, beamMat, U } from './shaders.js';
 import { SITES } from './city.js';
 import { LINES, LETTERS } from './koodu-logo.js';
+import { alterEgo } from './alterego.js';
 
-const g1 = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s));
 const withR = (arr) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3)); g.setAttribute('aR', new THREE.Float32BufferAttribute(Array.from({ length: arr.length / 3 }, Math.random), 1)); return g; };
-
-// A generic bust as a point scan (a mannequin, nobody in particular). y: 0 (shoulders) .. 13 (crown), face towards +x
-const curveAt = (K, y) => { for (let i = 1; i < K.length; i++) if (y <= K[i][0]) { const [a, b] = [K[i - 1], K[i]], t = (y - a[0]) / (b[0] - a[0]), e = t * t * (3 - 2 * t); return a[1] + (b[1] - a[1]) * (t * .5 + e * .5); } return K[K.length - 1][1]; };
-const FRONT = [[0, 2.6], [1.6, 2.2], [3, 1.3], [4.7, 1.15], [5.2, 1.9], [5.7, 2.55], [6.6, 2.5], [7.4, 2.55], [8.8, 2.6], [9.3, 2.5], [9.9, 2.85], [10.9, 2.75], [11.9, 2.1], [12.6, 1.1], [13, .1]];
-const BACK = [[0, 2.7], [1.6, 2.5], [3, 1.7], [4.7, 1.45], [6.4, 1.6], [7.4, 2.3], [8.5, 3.2], [9.6, 3.75], [10.6, 3.65], [11.6, 2.95], [12.5, 1.6], [13, .1]];
-const SIDE = [[0, 6.3], [1, 5.6], [2, 3.4], [3, 1.8], [4.6, 1.5], [5.7, 1.45], [6.6, 2.05], [8, 2.45], [9.6, 2.75], [10.8, 2.6], [11.9, 1.95], [12.6, 1.1], [13, .1]];
-function bust(n) {
-  const out = [];
-  for (let i = 0; i < n; i++) {
-    const y = i / n * 13, a = i * 2.399963, c = Math.cos(a), s = Math.sin(a), z = s * curveAt(SIDE, y);
-    let x = c * curveAt(c > 0 ? FRONT : BACK, y);
-    if (c > 0 && y > 5) { const w = Math.abs(z);
-      x += g1(w, 0, .42) * (g1(y, 7.95, .3) * 1.25 + g1(y, 8.5, .42) * .7) + g1(w, 0, .62) * (g1(y, 7.05, .17) * .42 + g1(y, 6.62, .17) * .36 + g1(y, 5.85, .3) * .4) - g1(w, 1.05, .42) * g1(y, 9.2, .35) * .6 + g1(w, .9, .7) * g1(y, 9.75, .2) * .22; }
-    out.push(x, y, z);
-  }
-  return out;
-}
-
-function alterEgo(color, n) {
-  const g = new THREE.Group(), geo = withR(bust(n));
-  const a = new THREE.Points(geo, pointMat(color, 1.25)), b = new THREE.Points(geo, pointMat('#ff4a2e', 1.25));
-  a.position.set(-5.4, 0, 0); b.position.set(5.4, 0, 0); b.rotation.y = Math.PI;
-  // threads of shared topics between the person and the twin
-  const nodes = [], seg = []; for (let i = 0; i < 26; i++) nodes.push([(Math.random() - .5) * 3, 8.4 + Math.random() * 5.4, (Math.random() - .5) * 3]);
-  nodes.forEach((p, i) => nodes.forEach((q, j) => { if (j > i && Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]) < 1.9) seg.push(...p, ...q); }));
-  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(seg, 3));
-  g.add(a, b, new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: '#7d6a55', transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })), new THREE.Points(withR(nodes.flat()), pointMat('#fff1dc', 3)));
-  g.userData = { r: 8.8, cy: 6.8, tick: t => { b.position.y = Math.sin(t * .9) * .12; a.material.uniforms.uK.value = .8; b.material.uniforms.uK.value = .7 + .25 * Math.sin(t * .8); } };
-  return g;
-}
 
 // The Koodu logo as a flat projection that always faces the viewer
 function logoPlane(color, h) {
@@ -121,7 +91,7 @@ function doseDost(color) {
 }
 
 export function buildHolograms(scene, { mobile }) {
-  const H = {}; const make = { koodu, alterego: c => alterEgo(c, mobile ? 4200 : 8000), dosedoctor: doseDoctor, dosedost: doseDost };
+  const H = {}; const make = { koodu, alterego: c => alterEgo(c, { mobile }), dosedoctor: doseDoctor, dosedost: doseDost };
   const face = { koodu: -.6, alterego: .68, dosedoctor: -.62, dosedost: .7 };
   for (const [k, f] of Object.entries(make)) { const s = SITES[k], g = f(s.hue); g.position.set(s.p[0], s.roof + 2.2, s.p[2]); g.rotation.y = face[k]; g.userData.base = face[k]; g.userData.spin = 0; scene.add(g); H[k] = g; }
   // the two halves of one system: a live link between the clinic and the companion app

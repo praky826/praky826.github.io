@@ -4,7 +4,7 @@ A portfolio for Prakyath Tejsundar as a drone flight through a rainy night distr
 
 - **The name** is a rooftop neon gantry. Scrolling flies you underneath it.
 - **Skills** are the signs of a market street. Pick one in the directory and the HUD locks onto that sign.
-- **Projects** are holograms on rooftops, each a small diagram of what the project does: Koodu is its logo with small groups of people circling it, ALTER-EGO a person facing their AI twin, Dose Doctor a QR-style sheet around a clinic cross (ornamental, not scannable), DoseDost a capsule in a ring of doses. The last two are joined by a data link because they are two halves of one system. "Inspect hologram" moves in and lets you spin it (drag, or arrow keys; Esc to leave).
+- **Projects** are holograms on rooftops, each a small diagram of what the project does: Koodu is its logo with small groups of people circling it, ALTER-EGO two profiles of light, you and your AI twin, in conversation, Dose Doctor a QR-style sheet around a clinic cross (ornamental, not scannable), DoseDost a capsule in a ring of doses. The last two are joined by a data link because they are two halves of one system. "Inspect hologram" moves in and lets you spin it (drag, or arrow keys; Esc to leave).
 - **Project panels** are data cartridges. The contacts on the edge are the tech stack.
 - **Contact** is the uplink mast, looking back over everything you flew past.
 
