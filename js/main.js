@@ -134,7 +134,7 @@ function frame(now) {
   cam.fov = P ? 62 : 46; cam.setViewOffset(W, H, P ? 0 : -s * W * narrow, P ? H * (s ? .235 : .10) * Math.min(1, f || .0001) * (1 - insK * .8) : 0, W, H); cam.updateMatrixWorld();
 
   city.update(clock + 12, cam);
-  const act = new Set(); STOPS.forEach((st, k) => { if (holo.H[st.id] && (Math.abs(k - f) < 1.35 || f > 6.3)) act.add(st.id); }); holo.update(clock + 3, act);
+  const act = new Set(); STOPS.forEach((st, k) => { if (holo.H[st.id] && (Math.abs(k - f) < 1.35 || f > 6.3)) act.add(st.id); }); holo.update(clock + 3, act, cam);
   shown = Math.min(1, shown + (quiet ? 1 : dt / 1.6)); grade.uniforms.uBlack.value = 1 - smoothstep(shown, 0, 1); city.name.material.uniforms.uOn.value = quiet ? 2 : Math.max(0, clock - .5) * .62;
   composer.render(dt);
 

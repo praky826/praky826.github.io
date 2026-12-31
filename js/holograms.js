@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { holoMat, pointMat, beamMat, U } from './shaders.js';
 import { SITES } from './city.js';
+import { LINES, LETTERS } from './koodu-logo.js';
 
 const g1 = (x, m, s) => Math.exp(-((x - m) ** 2) / (2 * s * s));
 const withR = (arr) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3)); g.setAttribute('aR', new THREE.Float32BufferAttribute(Array.from({ length: arr.length / 3 }, Math.random), 1)); return g; };
@@ -37,29 +38,57 @@ function alterEgo(color, n) {
   return g;
 }
 
-// A family around one phone: news travels in from each person, and out as a call to the grandparent at the top
-function koodu(color) {
-  const g = new THREE.Group(), C = new THREE.Vector3(0, 7, 0), warm = '#ff4a2e', add = (m, p) => { m.position.copy(p); g.add(m); return m; };
-  // handset: a curved grip with an earpiece and a mouthpiece
-  const grip = new THREE.TorusGeometry(3.6, .46, 12, 36, 1.3); grip.rotateZ(Math.PI / 2 - .65); grip.scale(1, 1, 1.25); grip.translate(0, -2.75, 0);
-  const cup = sd => { const c = new THREE.CapsuleGeometry(.78, .55, 6, 20); c.rotateZ(sd * .12); c.translate(sd * 2.2, -.45, 0); return c; };
-  const phone = add(new THREE.Mesh(mergeGeometries([grip, cup(-1), cup(1)]), holoMat(warm, { fill: .6, side: THREE.FrontSide })), C);
-  const person = new THREE.LatheGeometry([[.001, -1.5], [1.35, -1.5], [1.32, -1], [1.1, -.45], [.7, -.1], [.3, .02], [.001, .04]].map(p => new THREE.Vector2(...p)), 28), head = new THREE.SphereGeometry(.74, 24, 16); head.translate(0, .92, 0);
-  const figure = mergeGeometries([person, head]);
-  const links = Array.from({ length: 5 }, (_, i) => {
-    const a = Math.PI / 2 + i / 5 * Math.PI * 2, elder = i === 0, d = new THREE.Vector3(Math.cos(a), Math.sin(a), elder ? 0 : i % 2 ? .22 : -.22);
-    const at = d.clone().multiplyScalar(6.5).add(C), from = d.clone().multiplyScalar(2.7).add(C), to = d.clone().multiplyScalar(4.7).add(C);
-    add(new THREE.Mesh(figure, holoMat(elder ? '#fff1dc' : color, { fill: .34, side: THREE.FrontSide })), at).scale.setScalar([1.15, .8, 1.05, 1.05, .8][i]);
-    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.LineCurve3(from, to), 1, .05, 5), holoMat(color, { fill: .8 })));
-    const dots = [0, .5].map(o => { const m = new THREE.Mesh(new THREE.SphereGeometry(.17, 10, 8), holoMat(elder ? warm : '#fff1dc', { fill: 1.2 })); m.userData.o = o; g.add(m); return m; });
-    return { a: elder ? from : to, b: elder ? to : from, dots };
+// The Koodu logo as a flat projection that always faces the viewer
+function logoPlane(color, h) {
+  const c = document.createElement('canvas'); c.width = 668; c.height = 870;
+  const x = c.getContext('2d'); x.translate(20, 20); x.strokeStyle = x.fillStyle = '#fff'; x.lineWidth = 32; x.lineCap = x.lineJoin = 'round';
+  for (const d of LINES) x.stroke(new Path2D(d));
+  for (const d of LETTERS) x.fill(new Path2D(d), 'evenodd');
+  const map = new THREE.CanvasTexture(c); map.anisotropy = 4;
+  const mat = new THREE.ShaderMaterial({
+    uniforms: { ...U, uMap: { value: map }, uC: { value: new THREE.Color(color) }, uOff: { value: new THREE.Vector2() }, uK: { value: 1 } },
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+    vertexShader: `uniform vec2 uOff; varying vec2 vUv; void main(){ vUv=uv; vec4 mv=viewMatrix*modelMatrix*vec4(0.,0.,0.,1.); mv.xy+=position.xy+uOff; gl_Position=projectionMatrix*mv; }`,
+    fragmentShader: `uniform sampler2D uMap; uniform vec3 uC; uniform float uTime,uK; varying vec2 vUv;
+      void main(){ float a=texture2D(uMap,vUv).a; float sc=.78+.22*sin(vUv.y*330.-uTime*3.); float bar=smoothstep(.95,1.,fract(vUv.y*.8-uTime*.14))*.35;
+        gl_FragColor=vec4(uC*a*(sc+bar)*uK,1.); }`,
   });
-  // voice rings
-  const rings = Array.from({ length: 3 }, (_, i) => { const m = add(new THREE.Mesh(new THREE.TorusGeometry(1, .014, 5, 90), holoMat(warm, { fill: .9 })), C); m.userData.o = i / 3; return m; });
-  g.userData = { r: 8.4, cy: 7.2, tick: t => {
-    phone.rotation.z = .62 + Math.sin(t * 9) * .035 * Math.max(0, Math.sin(t * 1.1));
-    for (const { a, b, dots } of links) for (const m of dots) m.position.lerpVectors(a, b, (m.userData.o + t * .32) % 1);
-    for (const m of rings) { const q = (m.userData.o + t * .2) % 1; m.scale.setScalar(2.7 + q * 5); m.material.uniforms.uK.value = Math.sin(q * Math.PI) * .8; }
+  const m = new THREE.Mesh(new THREE.PlaneGeometry(h * 668 / 870, h), mat); m.frustumCulled = false;
+  return m;
+}
+
+// The logo as a nucleus, with small groups of people circling it, each in its own time
+function koodu(color) {
+  const g = new THREE.Group(), face = new THREE.Group(), CY = 8; face.position.y = CY; g.add(face);
+  const logo = logoPlane('#edf1e8', 9), ghost = logoPlane('#ff4a2e', 9); ghost.material.uniforms.uOff.value.set(.16, 0); ghost.material.uniforms.uK.value = .3;
+  face.add(ghost, logo);
+  const body = new THREE.LatheGeometry([[.001, -1.5], [1.35, -1.5], [1.32, -1], [1.1, -.45], [.7, -.1], [.3, .02], [.001, .04]].map(p => new THREE.Vector2(...p)), 28), head = new THREE.SphereGeometry(.74, 24, 16); head.translate(0, .92, 0);
+  const figure = mergeGeometries([body, head]);
+  const PAIR = [[-.8, 0, .2, .6], [.85, -.15, -.2, .5]];
+  const THREE_OF = [[-1.15, 0, -.3, .52], [1.15, 0, -.3, .52], [0, -.35, .5, .62]];
+  const FOUR = [[-1.3, 0, -.2, .5], [1.3, 0, -.2, .5], [-.4, -.3, .5, .58], [.65, -.5, .7, .38]];
+  // colour, across, up, tilt, speed, start, who: no two share a speed, a path or a start
+  const groups = [
+    ['#ffe3c4', 7.6, 6.4, 0, .31, .4, THREE_OF],
+    ['#9df2e6', 8.6, 7.0, .35, -.19, 2.1, PAIR],
+    ['#ffb041', 7.0, 6.6, -.3, .24, 3.6, FOUR],
+    ['#ff6f9f', 8.2, 6.2, .15, -.37, 5.2, THREE_OF],
+    ['#dcff8f', 7.3, 7.4, .5, .15, 1.3, PAIR],
+    ['#ff5a3c', 9.0, 6.6, -.45, -.27, 4.4, THREE_OF],
+  ].map(([hue, rx, ry, tilt, speed, start, who]) => {
+    const cluster = new THREE.Group(), mat = holoMat(hue, { fill: .26, side: THREE.FrontSide });
+    for (const [x, y, z, s] of who) { const m = new THREE.Mesh(figure, mat); m.position.set(x, y, z); m.scale.setScalar(s); cluster.add(m); }
+    const pad = new THREE.Mesh(new THREE.TorusGeometry(2, .03, 5, 60), holoMat(hue, { fill: .7, k: .6 })); pad.rotation.x = Math.PI / 2; pad.position.y = -1.1; cluster.add(pad);
+    face.add(cluster);
+    return { cluster, rx, ry, tilt, speed, start };
+  });
+  g.userData = { r: 9.6, cy: CY, tick: (t, cam) => {
+    // the ring of groups stays square to the viewer, so the logo is never hidden for long
+    face.rotation.y = Math.atan2(cam.position.x - g.position.x, cam.position.z - g.position.z) - g.rotation.y;
+    for (const { cluster, rx, ry, tilt, speed, start } of groups) {
+      const a = start + t * speed, x = rx * Math.cos(a), y = ry * Math.sin(a), c = Math.cos(tilt), s = Math.sin(tilt);
+      cluster.position.set(x * c - y * s, x * s + y * c + Math.sin(t * (1 + start * .2) + start) * .25, Math.sin(a) * 1.6);
+    }
   } };
   return g;
 }
@@ -102,8 +131,8 @@ export function buildHolograms(scene, { mobile }) {
   const packs = Array.from({ length: 7 }, (_, i) => { const m = new THREE.Mesh(new THREE.BoxGeometry(.55, .55, .55), holoMat(i % 2 ? a.hue : b.hue, { fill: 1.2 })); m.userData.o = i / 7; scene.add(m); return m; });
   // uplink pulses
   const u = SITES.uplink, rings = Array.from({ length: 4 }, (_, i) => { const m = new THREE.Mesh(new THREE.TorusGeometry(1, .02, 4, 90), new THREE.MeshBasicMaterial({ color: u.hue, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false })); m.rotation.x = Math.PI / 2; m.position.set(u.p[0], u.roof + 56, u.p[2]); m.userData.o = i / 4; scene.add(m); return m; });
-  return { H, link: curve, update(t, active) {
-    for (const [k, g] of Object.entries(H)) { g.visible = !active || active.has(k); if (!g.visible) continue; g.userData.tick(t); g.rotation.y = g.userData.base + g.userData.spin + Math.sin(t * .35) * .16; }
+  return { H, link: curve, update(t, active, cam) {
+    for (const [k, g] of Object.entries(H)) { g.visible = !active || active.has(k); if (!g.visible) continue; g.rotation.y = g.userData.base + g.userData.spin + Math.sin(t * .35) * .16; g.userData.tick(t, cam); }
     packs.forEach((m, i) => { const q = (m.userData.o + t * .07) % 1; curve.getPoint(i % 2 ? q : 1 - q, m.position); m.rotation.set(t, t * 1.3, 0); });
     rings.forEach(m => { const q = (m.userData.o + t * .16) % 1; m.scale.setScalar(1 + q * 30); m.material.opacity = (1 - q) * .7; });
   } };
